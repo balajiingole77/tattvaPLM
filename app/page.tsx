@@ -1,65 +1,171 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const services = [
+  {
+    icon: "⚙️",
+    title: "Implementation & Rollout",
+    desc: "End-to-end Teamcenter deployment — greenfield setup, data migration, CAD connector configuration, and go-live support.",
+    href: "/services#implementation",
+  },
+  {
+    icon: "🗺️",
+    title: "PLM Consulting",
+    desc: "PLM readiness assessments, process design, governance frameworks, and vendor selection — before or after tool deployment.",
+    href: "/services#consulting",
+  },
+  {
+    icon: "💻",
+    title: "Custom Development",
+    desc: "BMIDE customizations, ITK/SOA integrations, RAC extensions, and ERP/MES connectors built to your workflows.",
+    href: "/services#development",
+  },
+];
+
+const stats = [
+  { value: "5+", label: "Years Teamcenter expertise" },
+  { value: "20+", label: "Successful deployments" },
+  { value: "3", label: "Service lines" },
+  { value: "100%", label: "Domain-focused" },
+];
+
+const industries = ["Automotive", "Aerospace & Defence", "Industrial Equipment", "Consumer Electronics", "Medical Devices"];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      {/* Hero */}
+      <section className="bg-[#0f2040] text-white py-24 px-4">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-blue-400 text-sm font-semibold uppercase tracking-widest mb-4">
+            Siemens Teamcenter PLM Specialists
           </p>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight max-w-3xl mb-6">
+            PLM Services That<br />
+            <span className="text-blue-400">Actually Deliver</span>
+          </h1>
+          <p className="text-slate-300 text-lg max-w-2xl mb-10 leading-relaxed">
+            We help manufacturers implement, optimize, and extend Siemens Teamcenter PLM.
+            From greenfield rollouts to complex ERP integrations — expert delivery, no fluff.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              href="/contact"
+              className="px-6 py-3 bg-[#2563eb] text-white font-semibold rounded-md hover:bg-blue-700 transition-colors"
+            >
+              Start a Conversation
+            </Link>
+            <Link
+              href="/services"
+              className="px-6 py-3 border border-slate-500 text-slate-200 font-semibold rounded-md hover:border-white hover:text-white transition-colors"
+            >
+              See Our Services
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Stats */}
+      <section className="bg-blue-600 py-10 px-4">
+        <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+          {stats.map((s) => (
+            <div key={s.label} className="text-center text-white">
+              <div className="text-3xl font-bold mb-1">{s.value}</div>
+              <div className="text-blue-100 text-sm">{s.label}</div>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Services */}
+      <section className="py-20 px-4 bg-slate-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-[#0f2040] mb-3">What We Do</h2>
+            <p className="text-slate-500 max-w-xl mx-auto">
+              Three focused service lines covering the full Teamcenter engagement lifecycle.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {services.map((s) => (
+              <Link
+                key={s.title}
+                href={s.href}
+                className="bg-white rounded-xl border border-slate-200 p-7 hover:shadow-md hover:border-blue-200 transition-all group"
+              >
+                <div className="text-3xl mb-4">{s.icon}</div>
+                <h3 className="text-lg font-bold text-[#0f2040] mb-2 group-hover:text-blue-700 transition-colors">
+                  {s.title}
+                </h3>
+                <p className="text-slate-500 text-sm leading-relaxed">{s.desc}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why us */}
+      <section className="py-20 px-4">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 className="text-3xl font-bold text-[#0f2040] mb-5">Why Tattva PLM?</h2>
+            <ul className="space-y-4">
+              {[
+                ["Deep Teamcenter focus", "We only do Teamcenter PLM — not a generalist IT firm that dabbles. Every consultant on your project has hands-on TC experience."],
+                ["Right-sized for manufacturers", "No big-SI overhead. You get senior-level delivery at competitive rates, with direct communication."],
+                ["Full lifecycle coverage", "From pre-sales readiness to post-go-live support — we stay engaged beyond the first cutover."],
+                ["Integration specialists", "NX, CATIA, SAP, Oracle ERP, MES — we've built the connectors that make PLM actually useful."],
+              ].map(([title, body]) => (
+                <li key={title} className="flex gap-3">
+                  <span className="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center">
+                    <svg className="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span className="font-semibold text-[#0f2040]">{title} — </span>
+                    <span className="text-slate-500 text-sm">{body}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+            <h3 className="font-semibold text-[#0f2040] mb-4 text-lg">Industries We Serve</h3>
+            <div className="flex flex-wrap gap-2 mb-8">
+              {industries.map((ind) => (
+                <span key={ind} className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
+                  {ind}
+                </span>
+              ))}
+            </div>
+            <div className="border-t border-slate-200 pt-6">
+              <p className="text-slate-500 text-sm mb-4">Ready to talk about your PLM project?</p>
+              <Link
+                href="/contact"
+                className="inline-block px-5 py-2.5 bg-[#0f2040] text-white font-semibold rounded-md text-sm hover:bg-blue-900 transition-colors"
+              >
+                Contact Us →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="bg-[#2563eb] py-16 px-4">
+        <div className="max-w-3xl mx-auto text-center text-white">
+          <h2 className="text-3xl font-bold mb-4">Ready to unlock value from Teamcenter?</h2>
+          <p className="text-blue-100 mb-8">
+            Whether you&apos;re starting from scratch or rescuing a stalled implementation, we can help.
+          </p>
+          <Link
+            href="/contact"
+            className="px-8 py-3 bg-white text-blue-700 font-bold rounded-md hover:bg-blue-50 transition-colors"
+          >
+            Get a Free Discovery Call
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }
