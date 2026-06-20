@@ -1,4 +1,20 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Teamcenter PLM Services | Implementation & Consulting",
+  },
+  description:
+    "Expert Siemens Teamcenter PLM services for manufacturers. Greenfield implementation, process consulting, and custom BMIDE/ERP development. Senior-level delivery.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Teamcenter PLM Services | Tattva PLM",
+    description:
+      "Expert Siemens Teamcenter PLM services — implementation, consulting, and custom BMIDE/ERP development for manufacturers.",
+    url: "/",
+  },
+};
 
 const services = [
   {
@@ -34,7 +50,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-[#0f2040] text-white py-24 px-4">
+      <section className="bg-navy text-white py-24 px-4">
         <div className="max-w-6xl mx-auto">
           <p className="text-blue-400 text-sm font-semibold uppercase tracking-widest mb-4">
             Siemens Teamcenter PLM Specialists
@@ -50,7 +66,7 @@ export default function Home() {
           <div className="flex flex-wrap gap-4">
             <Link
               href="/contact"
-              className="px-6 py-3 bg-[#2563eb] text-white font-semibold rounded-md hover:bg-blue-700 transition-colors"
+              className="px-6 py-3 bg-brand text-white font-semibold rounded-md hover:bg-blue-700 transition-colors cursor-pointer"
             >
               Start a Conversation
             </Link>
@@ -80,7 +96,7 @@ export default function Home() {
       <section className="py-20 px-4 bg-slate-50">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-[#0f2040] mb-3">What We Do</h2>
+            <h2 className="text-3xl font-bold text-navy mb-3">What We Do</h2>
             <p className="text-slate-500 max-w-xl mx-auto">
               Three focused service lines covering the full Teamcenter engagement lifecycle.
             </p>
@@ -93,7 +109,7 @@ export default function Home() {
                 className="bg-white rounded-xl border border-slate-200 p-7 hover:shadow-md hover:border-blue-200 transition-all group"
               >
                 <div className="text-3xl mb-4">{s.icon}</div>
-                <h3 className="text-lg font-bold text-[#0f2040] mb-2 group-hover:text-blue-700 transition-colors">
+                <h3 className="text-lg font-bold text-navy mb-2 group-hover:text-blue-700 transition-colors">
                   {s.title}
                 </h3>
                 <p className="text-slate-500 text-sm leading-relaxed">{s.desc}</p>
@@ -107,7 +123,7 @@ export default function Home() {
       <section className="py-20 px-4">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="text-3xl font-bold text-[#0f2040] mb-5">Why Tattva PLM?</h2>
+            <h2 className="text-3xl font-bold text-navy mb-5">Why Tattva PLM?</h2>
             <ul className="space-y-4">
               {[
                 ["Deep Teamcenter focus", "We only do Teamcenter PLM — not a generalist IT firm that dabbles. Every consultant on your project has hands-on TC experience."],
@@ -122,7 +138,7 @@ export default function Home() {
                     </svg>
                   </span>
                   <div>
-                    <span className="font-semibold text-[#0f2040]">{title} — </span>
+                    <span className="font-semibold text-navy">{title} — </span>
                     <span className="text-slate-500 text-sm">{body}</span>
                   </div>
                 </li>
@@ -130,7 +146,7 @@ export default function Home() {
             </ul>
           </div>
           <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
-            <h3 className="font-semibold text-[#0f2040] mb-4 text-lg">Industries We Serve</h3>
+            <h3 className="font-semibold text-navy mb-4 text-lg">Industries We Serve</h3>
             <div className="flex flex-wrap gap-2 mb-8">
               {industries.map((ind) => (
                 <span key={ind} className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
@@ -142,7 +158,7 @@ export default function Home() {
               <p className="text-slate-500 text-sm mb-4">Ready to talk about your PLM project?</p>
               <Link
                 href="/contact"
-                className="inline-block px-5 py-2.5 bg-[#0f2040] text-white font-semibold rounded-md text-sm hover:bg-blue-900 transition-colors"
+                className="inline-block px-5 py-2.5 bg-navy text-white font-semibold rounded-md text-sm hover:bg-blue-900 transition-colors cursor-pointer"
               >
                 Contact Us →
               </Link>
@@ -152,7 +168,7 @@ export default function Home() {
       </section>
 
       {/* CTA Banner */}
-      <section className="bg-[#2563eb] py-16 px-4">
+      <section className="bg-brand py-16 px-4">
         <div className="max-w-3xl mx-auto text-center text-white">
           <h2 className="text-3xl font-bold mb-4">Ready to unlock value from Teamcenter?</h2>
           <p className="text-blue-100 mb-8">
@@ -160,7 +176,7 @@ export default function Home() {
           </p>
           <Link
             href="/contact"
-            className="px-8 py-3 bg-white text-blue-700 font-bold rounded-md hover:bg-blue-50 transition-colors"
+            className="px-8 py-3 bg-white text-blue-700 font-bold rounded-md hover:bg-blue-50 transition-colors cursor-pointer"
           >
             Get a Free Discovery Call
           </Link>

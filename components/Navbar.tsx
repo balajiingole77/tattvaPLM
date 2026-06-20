@@ -18,8 +18,8 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 bg-white border-b border-slate-200 shadow-sm">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
         <Link href="/" className="flex items-center gap-2">
-          <span className="text-xl font-bold text-[#0f2040]">Tattva</span>
-          <span className="text-xl font-bold text-[#2563eb]">PLM</span>
+          <span className="text-xl font-bold text-navy">Tattva</span>
+          <span className="text-xl font-bold text-brand">PLM</span>
         </Link>
 
         {/* Desktop nav */}
@@ -39,7 +39,7 @@ export default function Navbar() {
           ))}
           <Link
             href="/contact"
-            className="ml-4 px-4 py-2 bg-[#2563eb] text-white text-sm font-semibold rounded-md hover:bg-blue-700 transition-colors"
+            className="ml-4 px-4 py-2 bg-brand text-white text-sm font-semibold rounded-md hover:bg-blue-700 transition-colors cursor-pointer"
           >
             Get in Touch
           </Link>
@@ -47,7 +47,8 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden p-2 rounded-md text-slate-600 hover:bg-slate-100"
+          type="button"
+          className="md:hidden p-2 rounded-md text-slate-600 hover:bg-slate-100 cursor-pointer"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
         >

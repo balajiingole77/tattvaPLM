@@ -2,8 +2,29 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "About — Tattva PLM",
-  description: "Meet the team behind Tattva PLM — Teamcenter specialists with deep manufacturing domain expertise.",
+  title: {
+    absolute: "About Tattva PLM | Teamcenter PLM Specialists India",
+  },
+  description:
+    "Tattva PLM is a specialist Teamcenter PLM services firm founded by practitioners with 15+ years of combined TC experience across automotive, aerospace, and industrial manufacturing.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Tattva PLM | Teamcenter PLM Specialists India",
+    description:
+      "Specialist Teamcenter PLM services firm. Founded by practitioners with 15+ years of combined TC experience across automotive, aerospace, and industrial manufacturing.",
+    url: "/about",
+  },
+};
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tattvaplm.com";
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "About", item: `${SITE_URL}/about` },
+  ],
 };
 
 const values = [
@@ -16,8 +37,13 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       {/* Header */}
-      <section className="bg-[#0f2040] text-white py-20 px-4">
+      <section className="bg-navy text-white py-20 px-4">
         <div className="max-w-6xl mx-auto">
           <p className="text-blue-400 text-sm font-semibold uppercase tracking-widest mb-3">Who We Are</p>
           <h1 className="text-4xl font-bold mb-4">About Tattva PLM</h1>
@@ -31,7 +57,7 @@ export default function AboutPage() {
       <section className="py-20 px-4">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="text-2xl font-bold text-[#0f2040] mb-4">Our Story</h2>
+            <h2 className="text-2xl font-bold text-navy mb-4">Our Story</h2>
             <div className="space-y-4 text-slate-600 leading-relaxed">
               <p>
                 Tattva PLM was founded by engineers who spent years inside Teamcenter implementations — seeing firsthand what separates successful deployments from expensive, unused installations.
@@ -52,7 +78,7 @@ export default function AboutPage() {
               { label: "Industries", value: "5+" },
             ].map((s) => (
               <div key={s.label} className="bg-slate-50 rounded-xl border border-slate-200 p-6 text-center">
-                <div className="text-2xl font-bold text-[#0f2040] mb-1">{s.value}</div>
+                <div className="text-2xl font-bold text-navy mb-1">{s.value}</div>
                 <div className="text-sm text-slate-500">{s.label}</div>
               </div>
             ))}
@@ -63,11 +89,11 @@ export default function AboutPage() {
       {/* Values */}
       <section className="py-16 px-4 bg-slate-50 border-y border-slate-200">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl font-bold text-[#0f2040] mb-10 text-center">How We Work</h2>
+          <h2 className="text-2xl font-bold text-navy mb-10 text-center">How We Work</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((v) => (
               <div key={v.title} className="bg-white rounded-xl border border-slate-200 p-6">
-                <h3 className="font-bold text-[#0f2040] mb-2">{v.title}</h3>
+                <h3 className="font-bold text-navy mb-2">{v.title}</h3>
                 <p className="text-slate-500 text-sm leading-relaxed">{v.body}</p>
               </div>
             ))}
@@ -78,7 +104,7 @@ export default function AboutPage() {
       {/* Team */}
       <section className="py-20 px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl font-bold text-[#0f2040] mb-3">The Team</h2>
+          <h2 className="text-2xl font-bold text-navy mb-3">The Team</h2>
           <p className="text-slate-500 mb-10 max-w-xl">
             A founding team of Teamcenter practitioners with backgrounds spanning automotive, aerospace, and industrial manufacturing.
           </p>
@@ -95,7 +121,7 @@ export default function AboutPage() {
                 <div className="w-14 h-14 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-xl font-bold mb-4">
                   TP
                 </div>
-                <h3 className="font-bold text-[#0f2040] text-lg mb-1">{m.name}</h3>
+                <h3 className="font-bold text-navy text-lg mb-1">{m.name}</h3>
                 <p className="text-blue-600 text-sm font-medium mb-3">{m.role}</p>
                 <p className="text-slate-500 text-sm leading-relaxed mb-4">{m.bio}</p>
                 <div className="flex flex-wrap gap-2">
@@ -110,7 +136,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-[#0f2040] py-16 px-4">
+      <section className="bg-navy py-16 px-4">
         <div className="max-w-3xl mx-auto text-center text-white">
           <h2 className="text-2xl font-bold mb-3">Want to work with us?</h2>
           <p className="text-slate-400 mb-8">
@@ -118,7 +144,7 @@ export default function AboutPage() {
           </p>
           <Link
             href="/contact"
-            className="px-8 py-3 bg-[#2563eb] text-white font-bold rounded-md hover:bg-blue-700 transition-colors"
+            className="px-8 py-3 bg-brand text-white font-bold rounded-md hover:bg-blue-700 transition-colors cursor-pointer"
           >
             Get in Touch
           </Link>

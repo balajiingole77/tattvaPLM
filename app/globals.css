@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme {
+  --color-navy: #0f2040;
+  --color-brand: #2563eb;
+  --color-brand-hover: #1d4ed8;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #0f172a;

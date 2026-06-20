@@ -2,8 +2,29 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Services — Tattva PLM",
-  description: "Teamcenter PLM implementation, consulting, and custom development services.",
+  title: {
+    absolute: "Teamcenter PLM Services — Implementation, Dev & Consulting",
+  },
+  description:
+    "Three Teamcenter PLM service lines: end-to-end implementation & rollout, PLM process consulting, and custom BMIDE/ITK development. Get a scoped proposal today.",
+  alternates: { canonical: "/services" },
+  openGraph: {
+    title: "Teamcenter PLM Services — Implementation, Dev & Consulting | Tattva PLM",
+    description:
+      "Three Teamcenter PLM service lines: implementation & rollout, PLM consulting, and custom BMIDE/ITK development for manufacturers.",
+    url: "/services",
+  },
+};
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tattvaplm.com";
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+    { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+  ],
 };
 
 const services = [
@@ -63,11 +84,16 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+
       {/* Header */}
-      <section className="bg-[#0f2040] text-white py-20 px-4">
+      <section className="bg-navy text-white py-20 px-4">
         <div className="max-w-6xl mx-auto">
           <p className="text-blue-400 text-sm font-semibold uppercase tracking-widest mb-3">What We Offer</p>
-          <h1 className="text-4xl font-bold mb-4">Our Services</h1>
+          <h1 className="text-4xl font-bold mb-4">Teamcenter PLM Services</h1>
           <p className="text-slate-300 max-w-2xl text-lg">
             Three focused service lines — built entirely around Siemens Teamcenter — to cover every stage of your PLM journey.
           </p>
@@ -85,16 +111,16 @@ export default function ServicesPage() {
             >
               <div>
                 <div className="text-4xl mb-4">{s.icon}</div>
-                <h2 className="text-2xl font-bold text-[#0f2040] mb-1">{s.title}</h2>
+                <h2 className="text-2xl font-bold text-navy mb-1">{s.title}</h2>
                 <p className="text-blue-600 font-medium mb-4">{s.tagline}</p>
                 <p className="text-slate-600 leading-relaxed mb-6">{s.desc}</p>
                 <div className="bg-blue-50 rounded-lg p-4 text-sm text-slate-600">
-                  <span className="font-semibold text-[#0f2040]">Best for: </span>
+                  <span className="font-semibold text-navy">Best for: </span>
                   {s.suitable}
                 </div>
               </div>
               <div className="bg-slate-50 rounded-xl border border-slate-200 p-7">
-                <h3 className="font-semibold text-[#0f2040] mb-4 text-sm uppercase tracking-wider">What&apos;s included</h3>
+                <h3 className="font-semibold text-navy mb-4 text-sm uppercase tracking-wider">What&apos;s included</h3>
                 <ul className="space-y-3">
                   {s.deliverables.map((d) => (
                     <li key={d} className="flex gap-3 text-sm text-slate-600">
@@ -114,13 +140,13 @@ export default function ServicesPage() {
       {/* CTA */}
       <section className="bg-slate-50 border-t border-slate-200 py-16 px-4">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-2xl font-bold text-[#0f2040] mb-3">Not sure which service fits?</h2>
+          <h2 className="text-2xl font-bold text-navy mb-3">Not sure which service fits?</h2>
           <p className="text-slate-500 mb-8">
             Tell us about your situation and we&apos;ll recommend the right starting point — no sales pressure.
           </p>
           <Link
             href="/contact"
-            className="px-8 py-3 bg-[#2563eb] text-white font-bold rounded-md hover:bg-blue-700 transition-colors"
+            className="px-8 py-3 bg-brand text-white font-bold rounded-md hover:bg-blue-700 transition-colors cursor-pointer"
           >
             Talk to an Expert
           </Link>

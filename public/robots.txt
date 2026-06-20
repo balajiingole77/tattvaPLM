@@ -1,0 +1,82 @@
+# tattvaplm.com robots.txt
+# Updated: 2026-06-15
+# Policy: Allow all search + AI citation crawlers. Block aggressive scrapers.
+# Training crawlers: allowed — PLM consulting content is not proprietary.
+# GEO citation benefit outweighs any training concern.
+
+# ===== TRADITIONAL SEARCH ENGINES =====
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+User-agent: DuckDuckBot
+Allow: /
+
+# ===== AI RETRIEVAL CRAWLERS — ALLOW (powers AI search citations) =====
+# These fetch content in real-time to answer user queries.
+# Blocking these removes Tattva PLM from AI search results.
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+Crawl-delay: 5
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: AmazonBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+# ===== AI TRAINING CRAWLERS — ALLOW =====
+# Decision: consulting content is not proprietary.
+# Training inclusion increases entity recognition for "Teamcenter PLM" queries.
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# ===== AGGRESSIVE SCRAPERS — ALWAYS BLOCK =====
+User-agent: Bytespider
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: Omgili
+Disallow: /
+
+# ===== DEFAULT =====
+User-agent: *
+Disallow: /api/
+Disallow: /admin/
+Allow: /
+
+# ===== SITEMAPS =====
+# See /llms.txt for LLM content guidance
+Sitemap: https://tattvaplm.com/sitemap.xml
