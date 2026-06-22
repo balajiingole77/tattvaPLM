@@ -543,6 +543,426 @@ const solutions: Record<string, SolutionData> = {
       { q: "Can managed services include BMIDE development and customization work, not just administration?", a: "Yes. We offer a development-inclusive managed services tier that covers both administration and moderate BMIDE/workflow development work within the monthly hours allocation. Larger development projects are scoped separately." },
     ],
   },
+
+  "custom-data-migration-tool": {
+    metaTitle: "Custom Teamcenter Data Migration Tool | Tattva PLM",
+    metaDescription:
+      "Purpose-built data migration tools for Teamcenter PLM. Extract, transform, validate, and load legacy PDM data into TC with full audit trails and rollback support.",
+    h1: "Custom Teamcenter Data Migration Tool",
+    tagline: "Built for your data model — not a generic import wizard.",
+    intro:
+      "Legacy PDM data migrations fail not because the destination system is wrong but because the migration tool doesn't understand the source data model. We build purpose-built migration tools for each project — Python or Java-based extractors that read your legacy system's native format, transform to TC's data model, validate against your BMIDE type definitions, and load via TC ITK or SOAP APIs with full error logging and rollback capability.",
+    problemHeading: "Generic importers don't handle the edge cases",
+    problemBody:
+      "Every legacy PDM system has quirks — part number schemes that don't map cleanly, revision histories with gaps, documents checked out at migration time, or CAD files with broken external references. Generic TC import tools ignore these edge cases and produce partial imports that are harder to clean up than starting over. A custom tool encodes your specific data rules and handles every edge case before it becomes a TC data quality problem.",
+    deliverables: {
+      heading: "What the migration tool delivers",
+      items: [
+        "Source system extractor — reads from Windchill, ENOVIA, Agile, PDM, or file vault APIs",
+        "Data profiler — analyzes source data quality before migration begins",
+        "Transform engine — maps source schema to TC BMIDE item types and attributes",
+        "Validation layer — checks TC constraints (mandatory attrs, type rules, relation limits) before load",
+        "TC loader — creates items, revisions, datasets, and BOM links via TC ITK/SOAP",
+        "Error log + retry queue — failed records captured, corrected, and re-loaded without full restart",
+        "Audit trail — every created TC object logged with source ID, timestamp, and operator",
+        "Rollback script — cleanly removes all objects created in a failed migration run",
+        "Delta migration — re-run for items modified after initial cutover without duplicating",
+        "Progress dashboard — real-time migration status with success/failure counts per object type",
+      ],
+    },
+    benefits: [
+      { icon: "🎯", title: "Built for your data model", body: "The tool is written against your specific legacy schema and TC BMIDE configuration — not a generic adapter that misses your edge cases." },
+      { icon: "🔄", title: "Repeatable dry runs", body: "Run the migration as many times as needed in a TC test environment before touching production. Every dry run produces a full validation report." },
+      { icon: "📋", title: "Full audit trail", body: "Every TC object created is logged with its source ID — essential for post-migration traceability and for debugging any data issues found after go-live." },
+      { icon: "⏪", title: "Clean rollback", body: "If a migration run produces unexpected results, the rollback script removes all created objects cleanly — leaving TC in a known-good state for the next attempt." },
+    ],
+    faq: [
+      { q: "What legacy PDM systems can you extract from?", a: "We have built extractors for Windchill, ENOVIA MatrixOne, Oracle Agile PLM, SolidWorks PDM, Intralink, file-system vaults with BOM spreadsheets, and custom in-house PDM databases. The extractor is purpose-built for the source system — we don't use a universal adapter." },
+      { q: "Can the migration tool handle CAD file migration as well as metadata?", a: "Yes. CAD files (NX, CATIA, SolidWorks, Creo) are migrated as datasets attached to TC item revisions. The tool handles external reference resolution — ensuring that CATIA assemblies find their referenced parts in TC after migration, not from the legacy vault." },
+      { q: "How do you handle part numbers that don't match TC naming rules?", a: "Part number mapping is configured in the transform layer. Numbers that violate TC naming rules are flagged in the validation report before migration — never silently truncated or modified. Your team reviews and approves all number transformations before the load proceeds." },
+    ],
+  },
+
+  "platform-utilities": {
+    metaTitle: "Teamcenter Platform Utilities & Admin Tools | Tattva PLM",
+    metaDescription:
+      "Custom Teamcenter platform utilities for administrators — bulk operations, data cleanup, attribute reporting, lifecycle management, and environment health tools.",
+    h1: "Teamcenter Platform Utilities",
+    tagline: "Admin tools that TC doesn't ship with — built for your environment.",
+    intro:
+      "Teamcenter ships with powerful APIs but limited admin tooling for day-to-day platform management. We build custom utilities that TC administrators actually need: bulk attribute updaters, orphaned dataset finders, lifecycle state batch processors, user access auditors, and environment comparison tools. These utilities run as standalone scripts or integrate with your CI/CD pipeline as pre/post deployment checks.",
+    problemHeading: "TC admin tasks that take hours should take minutes",
+    problemBody:
+      "Updating 500 item revisions to a new lifecycle state. Finding all datasets with no parent item. Comparing two TC environments to find configuration drift. Auditing which users have write access to released items. These are routine admin tasks that the TC rich client and AWC aren't designed for. Custom utilities do them in minutes with full audit logging.",
+    deliverables: {
+      heading: "Utilities we build",
+      items: [
+        "Bulk attribute updater — update item attributes across thousands of TC objects in one operation",
+        "Orphan dataset finder — identify and report datasets not attached to any item revision",
+        "Lifecycle batch processor — transition items through lifecycle states based on configurable rules",
+        "User access auditor — report which users have access to which object types and lifecycle states",
+        "Environment diff tool — compare two TC environments (dev vs. prod) for BMIDE configuration drift",
+        "BOM completeness checker — identify BOM positions missing mandatory attributes or datasets",
+        "Stale checkout finder — report items checked out beyond a configurable time threshold",
+        "Volume usage reporter — disk usage analysis by item type, owner, and creation date",
+        "BMIDE export/import utility — transfer type definitions between TC environments cleanly",
+        "Custom report generator — scheduled TC query results exported to Excel or SharePoint",
+      ],
+    },
+    benefits: [
+      { icon: "⚡", title: "Admin time reclaimed", body: "Tasks that took a TC admin a full day — bulk updates, orphan cleanup, access audits — complete in minutes with a utility script." },
+      { icon: "🔍", title: "Visibility into your environment", body: "Know the state of your TC data at any time — completeness, access, lifecycle state distribution — without writing one-off queries." },
+      { icon: "🏗️", title: "Built for your BMIDE", body: "Each utility is written against your specific TC type definitions and attribute schema — not generic queries that miss custom types." },
+      { icon: "📜", title: "Audit-logged operations", body: "Every bulk operation logs what was changed, when, and by which utility run — essential for regulated environments that require change evidence." },
+    ],
+    faq: [
+      { q: "What language are the utilities written in?", a: "We write TC utilities in Python (using the TC SOAP/REST API) or Java (using TC ITK). Python is preferred for scripts that run outside TC; Java is used for utilities that require deep ITK access or that integrate with TC workflow handlers." },
+      { q: "Can utilities run as scheduled jobs?", a: "Yes. We design utilities to be runnable headlessly from the command line with parameters, making them suitable for scheduled execution via Windows Task Scheduler, cron, or Azure DevOps pipelines. Output is logged to file and optionally emailed." },
+    ],
+  },
+
+  "data-extraction": {
+    metaTitle: "Teamcenter Data Extraction Services | Tattva PLM",
+    metaDescription:
+      "Extract product data from Teamcenter for reporting, analytics, ERP feeds, and migration. Custom TC data extraction using SOAP, REST, PLMXML, and ITK APIs.",
+    h1: "Teamcenter Data Extraction",
+    tagline: "Get your product data out of TC in the format your downstream systems need.",
+    intro:
+      "Teamcenter stores rich product data — BOMs, item attributes, revision history, workflow records, classification data — but accessing it in a usable format for reporting, ERP feeds, or analytics requires more than an Excel export. We build purpose-built TC data extraction pipelines using TC's SOAP/REST APIs, PLMXML, and ITK to deliver clean, structured data to your target system on schedule or on-demand.",
+    problemHeading: "TC data locked in a proprietary schema",
+    problemBody:
+      "Business intelligence teams, ERP analysts, and external partners frequently need product data from TC — released BOM snapshots, change history, classification attributes, or specification documents. Manually exporting from TC and reformatting is slow, error-prone, and not repeatable. A structured extraction pipeline delivers the right data, in the right format, automatically.",
+    deliverables: {
+      heading: "What we extract and deliver",
+      items: [
+        "BOM extraction — multi-level BOM export with all configured attributes in flat or hierarchical format",
+        "Item master extract — item attributes, classification, and lifecycle state for all or filtered items",
+        "Change record extract — ECR/ECO history with affected items, approvers, and timestamps",
+        "Document extract — controlled document packages with latest released revision datasets",
+        "Workflow history — task completion records, approver audit trail, and cycle time data",
+        "Classification data extract — structured attribute data for analytics and ERP loading",
+        "Delta extraction — extract only items changed since last run for incremental ERP feeds",
+        "PLMXML generation — standard product structure exchange format for inter-system transfer",
+        "REST API wrapper — expose TC data via a clean REST endpoint for downstream system consumption",
+        "Scheduled pipeline — automated extraction runs with delivery to SharePoint, SFTP, or S3",
+      ],
+    },
+    benefits: [
+      { icon: "📊", title: "BI-ready output", body: "Extracted data delivered in formats your BI tools consume directly — flat CSV, JSON, XML, or direct database writes — no manual reformatting." },
+      { icon: "🔄", title: "Scheduled and repeatable", body: "Extraction pipelines run on schedule — daily BOM snapshots, weekly change summaries — without manual TC exports." },
+      { icon: "🎯", title: "Filtered and scoped", body: "Extract exactly what downstream systems need — a specific product family, items in a given lifecycle state, or changes in a date range — not a full TC dump." },
+      { icon: "🔐", title: "Access-controlled", body: "Extraction services run under a dedicated service account with read-only TC access — no risk of accidental data modification during extraction." },
+    ],
+    faq: [
+      { q: "Can you extract data from Teamcenter without a BMIDE customization?", a: "Yes. Read-only extraction uses TC's standard SOAP or REST APIs — no BMIDE changes required. The extraction configuration (what to query, how to map) lives entirely in the extraction tool, not in TC." },
+      { q: "How do you handle large BOM structures in extraction?", a: "Large BOM extractions (10,000+ line items) use TC's server-side query and pagination — not a single API call that times out. We batch the extraction by BOM level or item subset and reassemble the full structure from the batched results." },
+    ],
+  },
+
+  "migration-transfer": {
+    metaTitle: "PLM Data Migration & Transfer Services | Tattva PLM",
+    metaDescription:
+      "End-to-end PLM data migration from legacy PDM to Teamcenter. Full-service migration including extraction, transformation, validation, cutover, and post-migration support.",
+    h1: "PLM Data Migration & Transfer",
+    tagline: "Full-service migration from legacy PDM to Teamcenter — without the horror stories.",
+    intro:
+      "Data migration is the highest-risk activity in any PLM implementation. Organizations routinely underestimate the complexity of their legacy data and overestimate the capability of generic import tools. We run full-service TC migrations — from legacy extraction through transformation, validation, test loads, and production cutover — with a structured methodology that eliminates the most common failure modes.",
+    problemHeading: "Why PLM migrations fail",
+    problemBody:
+      "The three most common PLM migration failures are: data quality surprises discovered after the migration runs (fixable only by starting over), cutover windows that run long because the migration tool hasn't been properly tested, and post-migration data integrity issues that erode user trust in TC. All three are preventable with the right preparation and tooling.",
+    deliverables: {
+      heading: "Our migration process",
+      items: [
+        "Phase 1 — Source data profiling: analyze legacy data quality, volume, and schema before scoping",
+        "Phase 2 — Data mapping: define transformation rules from source schema to TC BMIDE data model",
+        "Phase 3 — Custom tool build: develop source extractor, transformer, validator, and TC loader",
+        "Phase 4 — Dry run in TC test: full migration to TC test environment with validation report",
+        "Phase 5 — Data remediation: fix source data issues identified in dry run",
+        "Phase 6 — Rehearsal migration: full-speed migration rehearsal measuring cutover window",
+        "Phase 7 — Production cutover: migrate production data in confirmed cutover window",
+        "Phase 8 — Post-migration validation: verify TC data integrity and user acceptance",
+        "Phase 9 — Legacy decommission support: freeze legacy access and redirect users to TC",
+        "Delta migration support: re-migrate items modified after initial cutover date",
+      ],
+    },
+    benefits: [
+      { icon: "🔬", title: "Data profiled before migration", body: "We analyze your legacy data quality before scoping the migration — so there are no expensive surprises in the cutover window." },
+      { icon: "⏱️", title: "Confirmed cutover window", body: "The production cutover window is confirmed by a full-speed rehearsal migration — not estimated. You know exactly how long it takes before the weekend begins." },
+      { icon: "✅", title: "Validated before go-live", body: "Users sign off on migrated data in a TC test environment before production cutover — with documented acceptance criteria, not a verbal 'looks good'." },
+      { icon: "🔙", title: "Rollback plan ready", body: "Every migration has a documented rollback procedure. If the production migration produces unexpected results, you can restore to the pre-migration state cleanly." },
+    ],
+    faq: [
+      { q: "How long does a full PLM data migration take?", a: "A focused migration (one product line, clean source data, no CAD file migration) takes 8–12 weeks. A full migration including CAD files, BOM history, and change records from a large legacy system takes 16–24 weeks. Data quality is the primary variable — poor source data quality adds significant time." },
+      { q: "Do you migrate CAD files as well as PLM metadata?", a: "Yes. We migrate both TC metadata (items, revisions, attributes, BOMs) and the associated CAD datasets (NX, CATIA, SolidWorks files). CAD file migration includes external reference resolution — ensuring assemblies find their components in TC after migration." },
+    ],
+  },
+
+  "test-lab": {
+    metaTitle: "Teamcenter PLM Test Lab Environment | Tattva PLM",
+    metaDescription:
+      "Dedicated Teamcenter test lab setup — isolated TC environments for regression testing, upgrade validation, integration testing, and Playwright AWC automation.",
+    h1: "Teamcenter PLM Test Lab",
+    tagline: "A production-equivalent TC environment for safe testing — before changes hit users.",
+    intro:
+      "Every significant TC change — a BMIDE update, a new workflow, an ERP integration release, or a major version upgrade — should be validated in a test environment before reaching production. We set up and maintain TC test lab environments that mirror production configuration, enabling regression testing, upgrade validation, integration testing, and automated Playwright test suites for Active Workspace.",
+    problemHeading: "Testing in production is not a strategy",
+    problemBody:
+      "Many TC environments have one instance — production. Configuration changes are applied directly, users discover bugs, and rollback is painful. A properly configured test lab with production-equivalent data and configuration eliminates this risk pattern entirely. Combined with automated regression tests, a test lab makes every TC change verifiable before users see it.",
+    deliverables: {
+      heading: "What we set up and maintain",
+      items: [
+        "TC test environment provisioning — full TC stack (app server, DB, FSC, Dispatcher) matching production version",
+        "Production data clone — anonymized production data snapshot loaded into test environment",
+        "BMIDE sync — test environment BMIDE configuration kept in sync with production",
+        "Environment refresh automation — scripted data refresh from production on schedule",
+        "Playwright AWC test suite — automated browser tests covering key TC workflows in Active Workspace",
+        "Regression test library — maintained test cases for every in-scope TC workflow",
+        "Integration stubs — mock ERP/MES endpoints for testing TC integrations without live system risk",
+        "Performance baseline — load test scripts measuring TC response under expected concurrent user counts",
+        "Test report dashboard — automated test run results with pass/fail history and trend tracking",
+        "Azure DevOps pipeline integration — test suite triggered on every TC deployment",
+      ],
+    },
+    benefits: [
+      { icon: "🛡️", title: "Zero production surprises", body: "Every BMIDE change, workflow update, and integration release is validated in the test lab before any user sees it." },
+      { icon: "🤖", title: "Automated regression coverage", body: "Playwright AWC tests run automatically on every deployment — catching regressions before they reach production." },
+      { icon: "📸", title: "Production-equivalent data", body: "Test lab runs against a clone of production data — so tests reflect real-world BOM complexity, not synthetic test cases." },
+      { icon: "🔁", title: "Repeatable refresh", body: "Test environment data is refreshed from production on a schedule, keeping tests relevant as production data evolves." },
+    ],
+    faq: [
+      { q: "How different should the test lab be from production?", a: "The test lab should be configuration-identical to production — same TC version, same BMIDE types, same workflow definitions. The only differences should be server sizing (test can be smaller) and data (test uses a production clone, not live data). A test lab that differs from production in configuration produces results that don't predict production behavior." },
+      { q: "Can the test lab be cloud-hosted?", a: "Yes. Test lab environments are well-suited to cloud hosting (AWS, Azure, Railway) since they are not always-on — they can be started for test runs and stopped to save cost. We configure TC for cloud deployment with automated start/stop scheduling." },
+    ],
+  },
+
+  "work-order-system": {
+    metaTitle: "Teamcenter Work Order System Integration | Tattva PLM",
+    metaDescription:
+      "Integrate Teamcenter with work order management systems. Link TC engineering changes to work orders, maintenance tasks, and field service records for full traceability.",
+    h1: "Teamcenter Work Order System",
+    tagline: "Engineering changes linked to work orders — from design to execution.",
+    intro:
+      "Work orders in maintenance and field service must reference the correct product configuration — which requires a live connection between the work order management system and the as-maintained BOM in Teamcenter. We build integrations between TC and work order platforms (ServiceNow, IFS, SAP PM, Maximo) that keep engineering change data, spare parts definitions, and maintenance task specifications in sync.",
+    problemHeading: "Work orders referencing stale engineering data",
+    problemBody:
+      "When field technicians execute work orders based on outdated drawings or superseded part numbers, the results range from rework to safety incidents. The root cause is almost always a disconnection between the PLM system (where engineering changes are released) and the work order system (where maintenance tasks are executed). Bridging this gap is a data integration problem with a well-defined solution.",
+    deliverables: {
+      heading: "What we build",
+      items: [
+        "TC as-maintained BOM sync to work order system asset records",
+        "Engineering change notification — released TC ECO triggers work order system update",
+        "Spare parts catalog sync — TC service parts published to work order parts catalog",
+        "Maintenance task specification link — TC SLM task data referenced in work order steps",
+        "Work order completion data flowing back to TC as-maintained BOM updates",
+        "Drawing and spec link — current released drawings accessible from work order system",
+        "Part supersession handling — superseded parts flagged in work order system automatically",
+        "Serial number traceability — work order linked to specific serial number's TC configuration",
+        "ServiceNow / IFS / SAP PM / Maximo integration — per platform integration architecture",
+        "Audit trail — full record of which work orders reference which TC item revision",
+      ],
+    },
+    benefits: [
+      { icon: "📋", title: "Current engineering data in every work order", body: "Work order technicians always reference the current released revision — no manual checks against PLM, no outdated drawings." },
+      { icon: "🔗", title: "Traceability from change to execution", body: "Every engineering change that affects a fielded product is linked to the work orders generated to implement it — full traceability from ECO to execution." },
+      { icon: "🔁", title: "Bi-directional feedback", body: "Work order completion data flows back to TC — updating the as-maintained BOM and capturing field findings linked to specific product configurations." },
+      { icon: "⚙️", title: "Platform-agnostic integration", body: "We build integrations to ServiceNow, IFS MRO, SAP PM, Maximo, and custom work order systems using the work order platform's native API and TC ITK/REST." },
+    ],
+    faq: [
+      { q: "Does this require Teamcenter SLM to be implemented?", a: "TC Service Lifecycle Management (SLM) provides the richest integration foundation — service BOMs, maintenance task analysis, and technical publications all connect to work orders. Basic work order integration (current BOM reference and spare parts sync) can be built without full SLM, using TC's standard product structure data." },
+      { q: "Can work orders in ServiceNow pull TC drawing packages automatically?", a: "Yes. We build integrations where a ServiceNow work order contains a link to the current TC-released drawing package for the relevant item — rendered from TC's Lifecycle Viewer or exported as a PDF. The link always points to the current released revision, not a cached copy." },
+    ],
+  },
+
+  "plm-engineering-testing": {
+    metaTitle: "PLM Engineering Testing Services | Tattva PLM",
+    metaDescription:
+      "End-to-end PLM testing for Teamcenter implementations — functional testing, integration testing, performance testing, and regression automation for TC environments.",
+    h1: "PLM Engineering Testing",
+    tagline: "Structured testing for every layer of your Teamcenter environment.",
+    intro:
+      "PLM implementations are software projects — and software projects need structured testing. Yet most TC go-lives happen with minimal formal testing: a UAT phase where users click through a few screens and declare it acceptable. We bring software engineering testing discipline to PLM — functional test cases, integration test suites, performance benchmarks, and automated regression coverage using Playwright for Active Workspace.",
+    problemHeading: "PLM testing is an afterthought in most implementations",
+    problemBody:
+      "A TC implementation configures workflows, custom types, attribute mappings, integration connectors, and AWC UI — each a potential failure point. Testing only the happy path through UAT misses the edge cases that surface in production. Structured test coverage — with documented test cases, pass criteria, and automated regression — is the difference between a smooth go-live and a war room.",
+    deliverables: {
+      heading: "Our testing services",
+      items: [
+        "Test strategy document — testing scope, approach, and coverage targets per implementation phase",
+        "Functional test case library — documented test cases covering all in-scope TC workflows",
+        "Integration test suite — end-to-end tests covering TC→ERP, TC→MES, and TC→CAD data flows",
+        "Playwright AWC automation — browser-based automated tests for Active Workspace workflows",
+        "Performance test scripts — concurrent user load tests measuring TC response at target user counts",
+        "Regression baseline — captured test results as baseline for future release comparison",
+        "UAT facilitation — structured UAT sessions with end users using documented acceptance criteria",
+        "Defect tracking integration — test results linked to Azure DevOps or Jira defect records",
+        "Go/no-go readiness report — formal test completion report for go-live sign-off",
+        "Post-go-live regression — scheduled automated regression runs against production TC",
+      ],
+    },
+    benefits: [
+      { icon: "🎯", title: "Documented test cases", body: "Every workflow has a documented test case with inputs, expected outputs, and pass criteria — not a verbal 'it works' from the implementation team." },
+      { icon: "🤖", title: "Automated AWC regression", body: "Playwright tests cover the TC Active Workspace workflows your users perform daily — run automatically on every deployment." },
+      { icon: "📊", title: "Performance validated", body: "Go-live with confidence — load tests confirm TC performs at your expected concurrent user count before production cutover." },
+      { icon: "📄", title: "Formal go-live sign-off", body: "A documented test completion report with pass/fail results per test case — the evidence your program governance requires for go-live approval." },
+    ],
+    faq: [
+      { q: "Do you use Playwright for all AWC testing?", a: "Playwright is our primary browser automation framework for AWC testing — it supports modern JavaScript frameworks, has reliable element selection, and integrates cleanly with Azure DevOps pipelines. For specific testing scenarios that require desktop interaction (TC rich client), we use a combination of Playwright and desktop automation." },
+      { q: "Can your test cases be handed off to our internal team?", a: "Yes. All test cases are documented in a format your team can run — typically Azure DevOps Test Plans or a structured Excel/Markdown format. Playwright test scripts are committed to your source control repository with documentation. We run a knowledge transfer session so your team can maintain and extend the test library." },
+    ],
+  },
+
+  "devops-consultation": {
+    metaTitle: "PLM DevOps End-to-End Consultation | Tattva PLM",
+    metaDescription:
+      "DevOps for Teamcenter PLM — CI/CD pipelines, Azure DevOps integration, automated deployment, environment management, and release governance for TC implementations.",
+    h1: "PLM DevOps End-to-End Consultation",
+    tagline: "Apply DevOps discipline to your Teamcenter delivery pipeline.",
+    intro:
+      "Teamcenter customizations — BMIDE types, workflow handlers, AWC extensions, integration services — are software artifacts that deserve software delivery discipline. Yet most TC environments have no version control for configurations, no automated deployment pipeline, and no controlled release process. We bring DevOps practices to PLM: Git-based configuration management, Azure DevOps pipelines, automated environment provisioning, and release governance from dev through test to production.",
+    problemHeading: "TC configuration deployed like it's 2005",
+    problemBody:
+      "Configuration changes applied directly to production TC. No record of what changed or when. No way to roll back a bad BMIDE deploy. No automated tests run before the change hits users. This is how most TC environments operate — and it explains why TC 'upgrades' and configuration changes routinely cause production incidents. DevOps practices eliminate this entirely.",
+    deliverables: {
+      heading: "What we implement",
+      items: [
+        "Git repository for TC configuration — BMIDE exports, workflow XML, and AWC configs in source control",
+        "Azure DevOps pipeline for BMIDE deployment — automated deploy to dev, test, prod on merge",
+        "Environment provisioning — Infrastructure-as-Code for TC environment setup (Azure or on-premise)",
+        "Automated test stage — Playwright AWC tests run on every pipeline run before deployment proceeds",
+        "Deployment YAML configuration — complete Azure DevOps YAML pipeline for TC release",
+        "Release gates — formal approval gates between test and production deployment",
+        "Rollback automation — one-command rollback to previous BMIDE configuration on failure",
+        "Configuration drift detection — scheduled comparison of deployed config vs. source control baseline",
+        "Environment parity enforcement — automated checks that test and production configs match",
+        "DevOps maturity roadmap — phased plan from current state to full CI/CD for TC",
+      ],
+    },
+    benefits: [
+      { icon: "📦", title: "TC config in source control", body: "Every BMIDE type, workflow, and AWC configuration in Git — full history of what changed, when, and who approved it." },
+      { icon: "🔁", title: "Automated deployment", body: "Push a change to dev branch → automated tests run → merge to main → automated deploy to test → approval gate → deploy to production." },
+      { icon: "⏪", title: "Fast rollback", body: "A bad TC deployment can be rolled back in minutes — not hours of manual config restoration — because the previous state is in source control." },
+      { icon: "🎯", title: "Environment parity", body: "Automated checks enforce that dev, test, and production TC environments run identical configurations — no 'works in test, breaks in prod' surprises." },
+    ],
+    faq: [
+      { q: "Can BMIDE configuration really be version-controlled?", a: "Yes. BMIDE exports to XML — the type definitions, attribute definitions, and relation definitions are all serialized text that Git tracks cleanly. BMIDE import from the exported XML is automated in the deployment pipeline. Workflow XML is similarly version-controlled and deployed." },
+      { q: "Does TC support blue-green or canary deployments?", a: "TC's architecture (single-tenant, session-based) doesn't support blue-green at the application level. We implement deployment windows with user freeze (no active sessions) for BMIDE deploys, and automated session draining for AWC deployments. The deployment window is typically 30 minutes for a BMIDE change." },
+    ],
+  },
+
+  "playwright-active-workspace": {
+    metaTitle: "Playwright Testing for Teamcenter Active Workspace | Tattva PLM",
+    metaDescription:
+      "Automated browser testing for Teamcenter Active Workspace using Playwright. AWC regression suites, CI/CD integration, and test framework setup for TC deployments.",
+    h1: "Playwright Testing for Active Workspace",
+    tagline: "Automated regression for every AWC workflow — on every deployment.",
+    intro:
+      "Teamcenter Active Workspace is a complex React-based SPA with deep integration to TC services. Manual regression testing after every AWC configuration change or TC upgrade is slow and incomplete. We build Playwright-based test suites that automate AWC regression coverage — login, BOM navigation, search, check-in/check-out, workflow task processing, and custom panel interactions — and integrate them into your Azure DevOps CI/CD pipeline.",
+    problemHeading: "AWC regression is manually tested and incomplete",
+    problemBody:
+      "After every AWC upgrade or configuration change, someone manually clicks through the main workflows and declares it working. Edge cases aren't covered. Custom panels aren't tested. And the next upgrade starts from zero coverage again. Playwright-based automation tests the same workflows every time — consistently, completely, and without manual effort.",
+    deliverables: {
+      heading: "What we build",
+      items: [
+        "Playwright test framework setup — project structure, config, fixtures, and page object models for AWC",
+        "Authentication automation — TC login flow with session management and SSO support",
+        "BOM viewer tests — BOM load, expand, filter, column configuration, and compare scenarios",
+        "Search tests — saved search, criteria search, classification search, and result validation",
+        "Check-in/check-out tests — CAD file dataset operations with dataset type validation",
+        "Workflow inbox tests — task retrieval, processing, and completion in AWC inbox",
+        "Custom panel tests — automated tests for your BMIDE-driven custom AWC panels",
+        "Change management tests — ECR/ECO creation, routing, and approval workflow scenarios",
+        "Screenshot and trace capture — failure screenshots and Playwright traces for every failed test",
+        "Azure DevOps YAML integration — test suite runs in CI pipeline on every AWC deployment",
+      ],
+    },
+    benefits: [
+      { icon: "🤖", title: "No manual regression", body: "AWC regression runs automatically on every deployment — the same 50 test cases every time, in 15 minutes, without a tester clicking through screens." },
+      { icon: "📸", title: "Failure evidence captured", body: "Every test failure captures a screenshot and Playwright trace — so debugging what broke takes minutes, not a live reproduction session." },
+      { icon: "🚀", title: "AWC upgrades with confidence", body: "TC and AWC version upgrades are validated by the full regression suite before production — not discovered by users on day one." },
+      { icon: "🔗", title: "CI/CD integrated", body: "Tests run in Azure DevOps pipelines — blocking deployment if regression tests fail, with results published to the DevOps test dashboard." },
+    ],
+    faq: [
+      { q: "Does Playwright work reliably with Active Workspace's React SPA?", a: "Yes. Playwright's auto-waiting and modern selector engine handle AWC's dynamic React rendering reliably. We use data-testid attributes (injected via AWC declarative configuration) and role-based selectors to avoid fragile CSS class selectors that break on AWC upgrades." },
+      { q: "Can the test suite be run against multiple TC environments?", a: "Yes. The Playwright configuration supports environment-specific base URLs and credentials — the same test suite runs against dev, test, and production TC by passing the target environment as a parameter. This allows cross-environment comparison testing." },
+      { q: "How do tests handle TC session state and authentication?", a: "We implement Playwright's storageState feature to save authenticated TC sessions — tests reuse saved sessions rather than logging in on every test. Full authentication tests run in a separate suite. This reduces test run time significantly for large suites." },
+    ],
+  },
+
+  "azure-devops": {
+    metaTitle: "Azure DevOps for Teamcenter PLM Pipelines | Tattva PLM",
+    metaDescription:
+      "Set up Azure DevOps for Teamcenter — CI/CD pipelines, BMIDE deployment automation, Playwright test integration, and release management for TC environments.",
+    h1: "Azure DevOps for Teamcenter",
+    tagline: "Azure DevOps as the control plane for your TC delivery pipeline.",
+    intro:
+      "Azure DevOps provides the repositories, pipelines, test plans, and release management that Teamcenter deployments need but don't ship with. We implement Azure DevOps as the end-to-end delivery infrastructure for TC — Git repos for TC configuration, YAML pipelines for automated BMIDE deployment, Test Plans for structured UAT, and Boards for defect tracking — all wired together into a coherent TC delivery workflow.",
+    problemHeading: "TC teams don't use the tools that software teams use",
+    problemBody:
+      "Software teams have Git, CI/CD pipelines, and automated testing as standard practice. PLM teams deploying TC customizations typically have none of these — changes are applied manually, there's no deployment history, and rollback means remembering what you changed. Azure DevOps applies software delivery discipline to PLM without requiring TC teams to become software engineers.",
+    deliverables: {
+      heading: "What we configure in Azure DevOps",
+      items: [
+        "Azure Repos — Git repositories for BMIDE exports, AWC configs, workflow XML, and integration code",
+        "Branch strategy — dev/test/main branching with branch protection and PR review requirements",
+        "YAML CI pipeline — automated build and validation triggered on pull requests to main",
+        "YAML CD pipeline — automated deployment to TC dev, test, and production environments",
+        "Playwright test stage — AWC browser tests run in CI pipeline with Azure DevOps test reporting",
+        "Environment approvals — Azure DevOps environment gates requiring human approval before production deploy",
+        "Artifact management — BMIDE deployment packages versioned and stored in Azure Artifacts",
+        "Azure Boards — work items, sprints, and backlog for TC enhancement and bug tracking",
+        "Test Plans — structured UAT test cases linked to user stories with pass/fail recording",
+        "Dashboards — custom DevOps dashboard showing TC pipeline health, test results, and deployment history",
+      ],
+    },
+    benefits: [
+      { icon: "📋", title: "Full deployment history", body: "Every TC configuration deployment recorded in Azure DevOps — who deployed what, when, to which environment, with what test results." },
+      { icon: "🔄", title: "Automated pipeline", body: "Pull request → CI validation → test environment deployment → Playwright regression → approval gate → production deployment." },
+      { icon: "🎯", title: "Test results in context", body: "Playwright test results published directly to Azure DevOps — linked to the pipeline run that triggered them, visible alongside code changes." },
+      { icon: "📊", title: "Team visibility", body: "Azure Boards gives the TC team a single backlog — enhancements, bugs, and infrastructure work — with sprint tracking and burndown visibility." },
+    ],
+    faq: [
+      { q: "Can Azure DevOps pipelines deploy to an on-premise TC server?", a: "Yes. Azure DevOps pipelines use self-hosted agents for deployments to on-premise infrastructure. We install and configure an Azure DevOps agent on a server that has network access to the TC environment. The pipeline runs on the agent, which executes TC deployment scripts directly." },
+      { q: "How does the pipeline handle TC service restarts during deployment?", a: "BMIDE deployments require TC services to be restarted. The YAML pipeline includes service stop, BMIDE import, and service start steps — orchestrated in the correct order. User notifications (email or Teams) are sent before and after the maintenance window via pipeline tasks." },
+    ],
+  },
+
+  "yaml-pipeline": {
+    metaTitle: "YAML Pipeline Configuration for Teamcenter Deployments | Tattva PLM",
+    metaDescription:
+      "Write and maintain Azure DevOps YAML pipelines for Teamcenter BMIDE deployment, AWC configuration, Playwright tests, and TC environment management.",
+    h1: "YAML Pipeline for Teamcenter Deployments",
+    tagline: "Infrastructure-as-code for your TC deployment pipeline.",
+    intro:
+      "Azure DevOps YAML pipelines define the entire TC deployment process as code — checked into Git, version-controlled, and reviewable. A well-structured YAML pipeline for Teamcenter handles BMIDE package preparation, TC service management, environment-specific variable substitution, Playwright test execution, and deployment approval gates — all in a maintainable, auditable pipeline definition that any team member can read and modify.",
+    problemHeading: "Manual TC deployments are risky and inconsistent",
+    problemBody:
+      "Without a YAML pipeline, TC deployments are manual sequences of steps that vary by who performs them. Steps get skipped. Order of operations varies. There's no record of what actually ran. A YAML pipeline makes the deployment process deterministic — the same steps, in the same order, every time — with a full log of every execution.",
+    deliverables: {
+      heading: "YAML pipeline components we deliver",
+      items: [
+        "CI pipeline YAML — triggers on PR, validates BMIDE XML, runs static checks, posts results to PR",
+        "CD pipeline YAML — stage-per-environment (dev/test/prod) with environment-specific variable groups",
+        "BMIDE deploy stage — TC service stop, bmide_export, bmide_import, TC service start, smoke test",
+        "AWC config deploy stage — AWC site preference XML deployment with cache invalidation",
+        "Playwright test stage — Playwright install, test run, Azure DevOps test results publish",
+        "Integration test stage — TC→ERP round-trip test using TC SOAP API and ERP sandbox",
+        "Approval gate configuration — Azure DevOps environment approval required before prod stage runs",
+        "Variable groups — environment-specific TC server, credentials, and configuration in Azure Key Vault",
+        "Pipeline templates — reusable YAML templates for common TC deployment patterns",
+        "Scheduled pipeline — nightly regression run, weekly environment refresh, and health check jobs",
+      ],
+    },
+    benefits: [
+      { icon: "📄", title: "Pipeline as code", body: "The entire TC deployment process is in YAML — in Git, reviewed in PRs, with full change history. The pipeline itself is as auditable as the code it deploys." },
+      { icon: "🔒", title: "Secrets managed securely", body: "TC server credentials, database passwords, and API keys stored in Azure Key Vault — referenced in YAML by variable group, never hardcoded in the pipeline." },
+      { icon: "⚡", title: "Fast feedback", body: "CI pipeline validates BMIDE changes in minutes on every pull request — catching BMIDE import errors before they reach any environment." },
+      { icon: "🔁", title: "Reusable templates", body: "Common pipeline patterns (BMIDE deploy, Playwright run, smoke test) written as YAML templates — referenced by multiple pipelines without duplication." },
+    ],
+    faq: [
+      { q: "What does a minimal TC YAML pipeline look like?", a: "A minimal pipeline has three stages: validate (BMIDE XML lint and schema check), deploy-to-test (TC service restart + BMIDE import + smoke test), and deploy-to-prod (approval gate + same deploy steps). We build this foundation first, then add Playwright testing, integration tests, and scheduled jobs iteratively." },
+      { q: "How do you handle TC environment-specific configuration in YAML?", a: "Environment-specific values (TC server URL, database connection, license server) are stored in Azure DevOps variable groups — one per environment. Variable groups are linked to the YAML pipeline and referenced as $(variable_name). Sensitive values are stored in Azure Key Vault and surfaced to the pipeline as secret variables." },
+    ],
+  },
 };
 
 type Props = { params: Promise<{ slug: string }> };

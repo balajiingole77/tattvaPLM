@@ -4,14 +4,80 @@ import Link from "next/link";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tattvaplm.com";
 
 export const metadata: Metadata = {
-  title: "Teamcenter PLM Implementation Services | Tattva PLM",
+  title: "Teamcenter PLM Services — Migration, Testing & DevOps | Tattva PLM",
   description:
-    "End-to-end Teamcenter PLM services — implementation, BMIDE customization, SAP integration, Active Workspace, migration, upgrade, and managed services for manufacturers.",
+    "Teamcenter data migration tools, Playwright AWC testing, Azure DevOps pipelines, platform utilities, and TC implementation. Specialist PLM engineering services.",
   alternates: { canonical: `${SITE_URL}/solutions` },
   openGraph: { title: "Teamcenter PLM Services | Tattva PLM", url: `${SITE_URL}/solutions` },
 };
 
 const solutions = [
+  {
+    slug: "custom-data-migration-tool",
+    title: "Custom Data Migration Tool",
+    desc: "Purpose-built extractors, transformers, and loaders for migrating legacy PDM data into Teamcenter — with full audit trail and rollback.",
+    tag: "Migration",
+  },
+  {
+    slug: "data-extraction",
+    title: "Data Extraction",
+    desc: "Extract BOM, item master, change records, and classification data from TC for reporting, ERP feeds, and analytics pipelines.",
+    tag: "Migration",
+  },
+  {
+    slug: "migration-transfer",
+    title: "Migration & Transfer",
+    desc: "Full-service PLM data migration — source profiling, dry runs, cutover, and post-migration validation — from Windchill, Agile, or file vaults.",
+    tag: "Migration",
+  },
+  {
+    slug: "platform-utilities",
+    title: "Platform Utilities",
+    desc: "Custom admin tools for TC: bulk attribute updaters, orphan finders, lifecycle batch processors, and environment comparison utilities.",
+    tag: "Tooling",
+  },
+  {
+    slug: "playwright-active-workspace",
+    title: "Playwright AWC Testing",
+    desc: "Automated browser regression for Teamcenter Active Workspace — CI/CD integrated Playwright suites covering login, BOM, search, and workflow.",
+    tag: "Testing",
+  },
+  {
+    slug: "plm-engineering-testing",
+    title: "PLM Engineering Testing",
+    desc: "End-to-end TC testing: functional test cases, integration suites, performance benchmarks, and UAT facilitation with formal sign-off.",
+    tag: "Testing",
+  },
+  {
+    slug: "test-lab",
+    title: "TC Test Lab",
+    desc: "Production-equivalent TC test environment with data clone, Playwright regression, integration stubs, and Azure DevOps pipeline integration.",
+    tag: "Testing",
+  },
+  {
+    slug: "azure-devops",
+    title: "Azure DevOps for TC",
+    desc: "Azure DevOps repos, YAML CI/CD pipelines, Test Plans, and Boards wired together for Teamcenter configuration delivery.",
+    tag: "DevOps",
+  },
+  {
+    slug: "yaml-pipeline",
+    title: "YAML Pipeline Config",
+    desc: "BMIDE deploy, AWC config, Playwright test, and integration test stages in a fully versioned Azure DevOps YAML pipeline.",
+    tag: "DevOps",
+  },
+  {
+    slug: "devops-consultation",
+    title: "DevOps End-to-End Consultation",
+    desc: "Git-based TC config management, automated BMIDE deployment, environment parity checks, and DevOps maturity roadmap.",
+    tag: "DevOps",
+  },
+  {
+    slug: "work-order-system",
+    title: "Work Order System",
+    desc: "Integrate TC engineering changes with ServiceNow, IFS, SAP PM, or Maximo — keeping work orders in sync with the current released configuration.",
+    tag: "Integration",
+  },
   {
     slug: "teamcenter-sap-integration",
     title: "Teamcenter SAP Integration",
@@ -114,6 +180,9 @@ const tagColors: Record<string, string> = {
   Integration: "bg-blue-50 text-blue-700",
   Customization: "bg-purple-50 text-purple-700",
   Migration: "bg-amber-50 text-amber-700",
+  Tooling: "bg-orange-50 text-orange-700",
+  Testing: "bg-green-50 text-green-700",
+  DevOps: "bg-cyan-50 text-cyan-700",
   Process: "bg-green-50 text-green-700",
   Visualization: "bg-cyan-50 text-cyan-700",
   Operations: "bg-slate-100 text-slate-700",
@@ -136,9 +205,9 @@ export default function SolutionsPage() {
       <section className="bg-navy text-white py-20 px-6">
         <div className="max-w-5xl mx-auto text-center">
           <p className="text-brand font-semibold uppercase tracking-widest text-sm mb-4">Services</p>
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Teamcenter PLM Services</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-6">Teamcenter PLM Engineering Services</h1>
           <p className="text-xl text-white/80 max-w-2xl mx-auto">
-            Implementation, integration, customization, and managed services for Siemens Teamcenter — delivered by specialists who work with TC every day.
+            Custom migration tools, Playwright testing, Azure DevOps pipelines, platform utilities, and full TC implementation — specialist delivery for every layer of your TC environment.
           </p>
         </div>
       </section>
@@ -147,10 +216,10 @@ export default function SolutionsPage() {
       <section className="bg-white border-b border-slate-100">
         <div className="max-w-5xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            { value: "16+", label: "Service Areas" },
+            { value: "27+", label: "Service Areas" },
             { value: "10+", label: "Years TC Experience" },
-            { value: "50+", label: "Implementations Delivered" },
-            { value: "8", label: "Industries Served" },
+            { value: "50+", label: "Engagements Delivered" },
+            { value: "100%", label: "TC Focused" },
           ].map((s) => (
             <div key={s.label}>
               <p className="text-3xl font-bold text-navy">{s.value}</p>

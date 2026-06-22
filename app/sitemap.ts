@@ -3,6 +3,17 @@ import type { MetadataRoute } from "next";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tattvaplm.com";
 
 const solutionSlugs = [
+  "custom-data-migration-tool",
+  "data-extraction",
+  "migration-transfer",
+  "platform-utilities",
+  "playwright-active-workspace",
+  "plm-engineering-testing",
+  "test-lab",
+  "azure-devops",
+  "yaml-pipeline",
+  "devops-consultation",
+  "work-order-system",
   "teamcenter-sap-integration",
   "teamcenter-catia-nx-integration",
   "bmide-customization",

@@ -5,39 +5,40 @@ import { useState, useRef, useEffect } from "react";
 
 const megaMenu = [
   {
-    label: "Solutions",
+    label: "Services",
     href: "/solutions",
     columns: [
       {
-        heading: "Implementations",
+        heading: "Data & Migration",
         links: [
-          { label: "Teamcenter Implementation", href: "/solutions/teamcenter-implementation" },
+          { label: "Custom Migration Tool", href: "/solutions/custom-data-migration-tool" },
+          { label: "Data Extraction", href: "/solutions/data-extraction" },
+          { label: "Migration & Transfer", href: "/solutions/migration-transfer" },
+          { label: "Platform Utilities", href: "/solutions/platform-utilities" },
+          { label: "TC Data Migration", href: "/solutions/teamcenter-migration" },
+          { label: "Work Order System", href: "/solutions/work-order-system" },
+        ],
+      },
+      {
+        heading: "Testing & DevOps",
+        links: [
+          { label: "Playwright AWC Testing", href: "/solutions/playwright-active-workspace" },
+          { label: "PLM Engineering Testing", href: "/solutions/plm-engineering-testing" },
+          { label: "Test Lab Setup", href: "/solutions/test-lab" },
+          { label: "Azure DevOps for TC", href: "/solutions/azure-devops" },
+          { label: "YAML Pipeline Config", href: "/solutions/yaml-pipeline" },
+          { label: "DevOps Consultation", href: "/solutions/devops-consultation" },
+        ],
+      },
+      {
+        heading: "TC Implementation",
+        links: [
+          { label: "Implementation", href: "/solutions/teamcenter-implementation" },
           { label: "BMIDE Customization", href: "/solutions/bmide-customization" },
           { label: "Active Workspace", href: "/solutions/active-workspace-customization" },
-          { label: "TC Migration", href: "/solutions/teamcenter-migration" },
-          { label: "TC Upgrade Services", href: "/solutions/teamcenter-upgrade-services" },
-          { label: "TC Health Check", href: "/solutions/teamcenter-health-check" },
-        ],
-      },
-      {
-        heading: "Integrations",
-        links: [
           { label: "SAP Integration", href: "/solutions/teamcenter-sap-integration" },
-          { label: "CATIA / NX Integration", href: "/solutions/teamcenter-catia-nx-integration" },
-          { label: "Oracle Integration", href: "/solutions/teamcenter-oracle-integration" },
-          { label: "MES Integration", href: "/solutions/teamcenter-mes-integration" },
-          { label: "All Integrations →", href: "/integrations" },
-        ],
-      },
-      {
-        heading: "Operations",
-        links: [
-          { label: "Change Management", href: "/solutions/teamcenter-change-management" },
-          { label: "Document Management", href: "/solutions/teamcenter-document-management" },
-          { label: "Classification", href: "/solutions/teamcenter-classification" },
-          { label: "Visualization", href: "/solutions/teamcenter-visualization" },
-          { label: "TC Training", href: "/solutions/teamcenter-training" },
           { label: "Managed Services", href: "/solutions/teamcenter-managed-services" },
+          { label: "All Services →", href: "/solutions" },
         ],
       },
     ],

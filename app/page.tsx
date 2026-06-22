@@ -3,45 +3,45 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Teamcenter PLM Services | Implementation & Consulting",
+    absolute: "Teamcenter PLM Migration, Testing & DevOps Services | Tattva PLM",
   },
   description:
-    "Expert Siemens Teamcenter PLM services for manufacturers. Greenfield implementation, process consulting, and custom BMIDE/ERP development. Senior-level delivery.",
+    "Custom Teamcenter data migration tools, Playwright AWC testing, Azure DevOps pipelines, platform utilities, and TC implementation. Specialist PLM engineering services.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Teamcenter PLM Services | Tattva PLM",
+    title: "Teamcenter PLM Engineering Services | Tattva PLM",
     description:
-      "Expert Siemens Teamcenter PLM services — implementation, consulting, and custom BMIDE/ERP development for manufacturers.",
+      "Custom data migration tools, Playwright AWC testing, Azure DevOps YAML pipelines, and TC implementation — specialist PLM engineering services.",
     url: "/",
   },
 };
 
 const services = [
   {
+    icon: "🔄",
+    title: "Data Migration & Extraction",
+    desc: "Custom-built TC migration tools — purpose-written extractors, validators, and loaders for legacy PDM → Teamcenter migrations with full audit trails.",
+    href: "/solutions/custom-data-migration-tool",
+  },
+  {
+    icon: "🧪",
+    title: "PLM Testing & Test Lab",
+    desc: "Playwright AWC browser automation, structured functional test suites, performance benchmarks, and production-equivalent TC test lab environments.",
+    href: "/solutions/plm-engineering-testing",
+  },
+  {
     icon: "⚙️",
-    title: "Implementation & Rollout",
-    desc: "End-to-end Teamcenter deployment — greenfield setup, data migration, CAD connector configuration, and go-live support.",
-    href: "/services#implementation",
-  },
-  {
-    icon: "🗺️",
-    title: "PLM Consulting",
-    desc: "PLM readiness assessments, process design, governance frameworks, and vendor selection — before or after tool deployment.",
-    href: "/services#consulting",
-  },
-  {
-    icon: "💻",
-    title: "Custom Development",
-    desc: "BMIDE customizations, ITK/SOA integrations, RAC extensions, and ERP/MES connectors built to your workflows.",
-    href: "/services#development",
+    title: "DevOps & Pipelines",
+    desc: "Azure DevOps YAML pipelines for TC — BMIDE deploy automation, Playwright CI integration, release gates, and Git-based configuration management.",
+    href: "/solutions/devops-consultation",
   },
 ];
 
 const stats = [
-  { value: "5+", label: "Years Teamcenter expertise" },
-  { value: "20+", label: "Successful deployments" },
-  { value: "3", label: "Service lines" },
-  { value: "100%", label: "Domain-focused" },
+  { value: "10+", label: "Years Teamcenter expertise" },
+  { value: "50+", label: "Engagements delivered" },
+  { value: "27+", label: "Specialist service areas" },
+  { value: "100%", label: "TC focused" },
 ];
 
 const industries = ["Automotive", "Aerospace & Defence", "Industrial Equipment", "Consumer Electronics", "Medical Devices"];
@@ -53,15 +53,14 @@ export default function Home() {
       <section className="bg-navy text-white py-24 px-4">
         <div className="max-w-6xl mx-auto">
           <p className="text-blue-400 text-sm font-semibold uppercase tracking-widest mb-4">
-            Siemens Teamcenter PLM Specialists
+            Teamcenter PLM Engineering Specialists
           </p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight max-w-3xl mb-6">
-            PLM Services That<br />
-            <span className="text-blue-400">Actually Deliver</span>
+            Teamcenter Engineering<br />
+            <span className="text-blue-400">Done Right</span>
           </h1>
           <p className="text-slate-300 text-lg max-w-2xl mb-10 leading-relaxed">
-            We help manufacturers implement, optimize, and extend Siemens Teamcenter PLM.
-            From greenfield rollouts to complex ERP integrations — expert delivery, no fluff.
+            Custom data migration tools. Playwright AWC testing. Azure DevOps pipelines. Platform utilities. Implementation and modules — specialist TC engineering for every layer of your environment.
           </p>
           <div className="flex flex-wrap gap-4">
             <Link
@@ -98,7 +97,7 @@ export default function Home() {
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-navy mb-3">What We Do</h2>
             <p className="text-slate-500 max-w-xl mx-auto">
-              Three focused service lines covering the full Teamcenter engagement lifecycle.
+              Three specialist engineering disciplines — migration tooling, automated testing, and DevOps pipelines — built for Teamcenter environments.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -126,10 +125,10 @@ export default function Home() {
             <h2 className="text-3xl font-bold text-navy mb-5">Why Tattva PLM?</h2>
             <ul className="space-y-4">
               {[
-                ["Deep Teamcenter focus", "We only do Teamcenter PLM — not a generalist IT firm that dabbles. Every consultant on your project has hands-on TC experience."],
-                ["Right-sized for manufacturers", "No big-SI overhead. You get senior-level delivery at competitive rates, with direct communication."],
-                ["Full lifecycle coverage", "From pre-sales readiness to post-go-live support — we stay engaged beyond the first cutover."],
-                ["Integration specialists", "NX, CATIA, SAP, Oracle ERP, MES — we've built the connectors that make PLM actually useful."],
+                ["Custom tooling, not generic imports", "Our data migration tools are written against your specific source schema and TC BMIDE model — not a universal adapter that misses edge cases."],
+                ["Automated testing built in", "We deliver Playwright AWC regression suites alongside every implementation — so changes are validated automatically on every deployment."],
+                ["DevOps-native delivery", "BMIDE config in Git, Azure DevOps YAML pipelines, and automated environment promotion — TC delivered like software, not like a manual process."],
+                ["TC-only specialists", "We work exclusively with Teamcenter — every engagement, every engineer. Not a generalist IT firm that dabbles in PLM."],
               ].map(([title, body]) => (
                 <li key={title} className="flex gap-3">
                   <span className="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center">
@@ -254,14 +253,14 @@ export default function Home() {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { href: "/solutions/teamcenter-sap-integration", label: "SAP Integration", tag: "Integration" },
-              { href: "/solutions/bmide-customization", label: "BMIDE Customization", tag: "Customization" },
-              { href: "/solutions/active-workspace-customization", label: "Active Workspace", tag: "UI" },
-              { href: "/solutions/teamcenter-migration", label: "TC Data Migration", tag: "Migration" },
-              { href: "/solutions/teamcenter-managed-services", label: "Managed Services", tag: "Operations" },
-              { href: "/solutions/teamcenter-health-check", label: "TC Health Check", tag: "Audit" },
-              { href: "/modules/structure-manager", label: "Structure Manager", tag: "Module" },
-              { href: "/topics/teamcenter-implementation-cost", label: "Implementation Cost Guide", tag: "Resource" },
+              { href: "/solutions/custom-data-migration-tool", label: "Custom Migration Tool", tag: "Migration" },
+              { href: "/solutions/playwright-active-workspace", label: "Playwright AWC Testing", tag: "Testing" },
+              { href: "/solutions/azure-devops", label: "Azure DevOps for TC", tag: "DevOps" },
+              { href: "/solutions/yaml-pipeline", label: "YAML Pipeline Config", tag: "DevOps" },
+              { href: "/solutions/test-lab", label: "TC Test Lab", tag: "Testing" },
+              { href: "/solutions/data-extraction", label: "Data Extraction", tag: "Migration" },
+              { href: "/solutions/devops-consultation", label: "DevOps Consultation", tag: "DevOps" },
+              { href: "/solutions/plm-engineering-testing", label: "PLM Engineering Testing", tag: "Testing" },
             ].map((item) => (
               <Link
                 key={item.href}
@@ -279,9 +278,9 @@ export default function Home() {
       {/* CTA Banner */}
       <section className="bg-brand py-16 px-4">
         <div className="max-w-3xl mx-auto text-center text-white">
-          <h2 className="text-3xl font-bold mb-4">Ready to unlock value from Teamcenter?</h2>
+          <h2 className="text-3xl font-bold mb-4">Ready to engineer your Teamcenter environment properly?</h2>
           <p className="text-blue-100 mb-8">
-            Whether you&apos;re starting from scratch or rescuing a stalled implementation, we can help.
+            Whether you need a migration tool, Playwright test coverage, an Azure DevOps pipeline, or a full TC implementation — we can help.
           </p>
           <Link
             href="/contact"
