@@ -167,6 +167,115 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Hub section — all page categories */}
+      <section className="py-20 px-4 bg-slate-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-navy mb-3">Explore Everything</h2>
+            <p className="text-slate-500 max-w-xl mx-auto">
+              100+ pages of Teamcenter expertise — modules, integrations, industries, comparisons, and practitioner guides.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              {
+                href: "/solutions",
+                label: "PLM Services",
+                count: "16 services",
+                desc: "Implementation, customization, integration, migration, training, and managed services.",
+                color: "bg-blue-50 text-blue-700",
+              },
+              {
+                href: "/modules",
+                label: "TC Modules",
+                count: "20 modules",
+                desc: "Deep-dive guides for every Teamcenter module — configuration, capabilities, and pitfalls.",
+                color: "bg-purple-50 text-purple-700",
+              },
+              {
+                href: "/industries",
+                label: "Industries",
+                count: "14 industries",
+                desc: "Automotive, aerospace, defence, medical devices, rail, energy, and more.",
+                color: "bg-green-50 text-green-700",
+              },
+              {
+                href: "/integrations",
+                label: "Integrations",
+                count: "15 systems",
+                desc: "CAD, ERP, MES, ALM, and collaboration tool integrations with Teamcenter.",
+                color: "bg-amber-50 text-amber-700",
+              },
+              {
+                href: "/compare",
+                label: "PLM Comparisons",
+                count: "10 comparisons",
+                desc: "Teamcenter vs Windchill, ENOVIA, Agile, Aras, and others — honest assessments.",
+                color: "bg-red-50 text-red-700",
+              },
+              {
+                href: "/topics",
+                label: "PLM Topics",
+                count: "18 guides",
+                desc: "Implementation cost, ROI, cloud vs on-premise, EBOM/MBOM, adoption, and more.",
+                color: "bg-cyan-50 text-cyan-700",
+              },
+              {
+                href: "/locations",
+                label: "Locations",
+                count: "10 regions",
+                desc: "Teamcenter consulting in India, Singapore, UK, and the US.",
+                color: "bg-slate-100 text-slate-700",
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="bg-white rounded-xl border border-slate-200 p-6 hover:border-brand hover:shadow-md transition-all group"
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-bold text-navy text-lg group-hover:text-brand transition-colors">{item.label}</span>
+                  <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${item.color}`}>{item.count}</span>
+                </div>
+                <p className="text-sm text-slate-500 leading-relaxed">{item.desc}</p>
+                <span className="mt-4 inline-block text-sm text-brand font-medium">Browse all →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured solutions */}
+      <section className="py-20 px-4 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-navy mb-3">Most Requested Services</h2>
+            <p className="text-slate-500 max-w-xl mx-auto">The Teamcenter engagements we deliver most often.</p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              { href: "/solutions/teamcenter-sap-integration", label: "SAP Integration", tag: "Integration" },
+              { href: "/solutions/bmide-customization", label: "BMIDE Customization", tag: "Customization" },
+              { href: "/solutions/active-workspace-customization", label: "Active Workspace", tag: "UI" },
+              { href: "/solutions/teamcenter-migration", label: "TC Data Migration", tag: "Migration" },
+              { href: "/solutions/teamcenter-managed-services", label: "Managed Services", tag: "Operations" },
+              { href: "/solutions/teamcenter-health-check", label: "TC Health Check", tag: "Audit" },
+              { href: "/modules/structure-manager", label: "Structure Manager", tag: "Module" },
+              { href: "/topics/teamcenter-implementation-cost", label: "Implementation Cost Guide", tag: "Resource" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="border border-slate-200 rounded-lg p-4 hover:border-brand hover:bg-blue-50/30 transition-all group"
+              >
+                <span className="text-xs font-medium text-slate-400 uppercase tracking-wide">{item.tag}</span>
+                <p className="font-semibold text-navy mt-1 text-sm group-hover:text-brand transition-colors">{item.label}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* CTA Banner */}
       <section className="bg-brand py-16 px-4">
         <div className="max-w-3xl mx-auto text-center text-white">
