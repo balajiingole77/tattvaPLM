@@ -143,6 +143,42 @@ const megaMenu = [
     ],
   },
   {
+    label: "Guides",
+    href: "/testing",
+    columns: [
+      {
+        heading: "Migrate From",
+        links: [
+          { label: "Windchill → TC", href: "/migrate-from/windchill-to-teamcenter" },
+          { label: "Agile PLM → TC", href: "/migrate-from/agile-to-teamcenter" },
+          { label: "ENOVIA → TC", href: "/migrate-from/enovia-to-teamcenter" },
+          { label: "SharePoint → TC", href: "/migrate-from/sharepoint-to-teamcenter" },
+          { label: "All Migration Guides →", href: "/migrate-from" },
+        ],
+      },
+      {
+        heading: "Testing",
+        links: [
+          { label: "Playwright Test Cases", href: "/testing/playwright-test-cases-active-workspace" },
+          { label: "Regression Testing", href: "/testing/regression-testing-teamcenter" },
+          { label: "Performance Testing", href: "/testing/performance-testing-teamcenter" },
+          { label: "UAT Checklist", href: "/testing/uat-checklist-teamcenter" },
+          { label: "All Testing Guides →", href: "/testing" },
+        ],
+      },
+      {
+        heading: "DevOps",
+        links: [
+          { label: "Azure DevOps YAML Pipeline", href: "/devops/azure-devops-yaml-pipeline-teamcenter" },
+          { label: "BMIDE CI/CD Pipeline", href: "/devops/bmide-ci-cd-pipeline" },
+          { label: "DevOps Maturity Model", href: "/devops/devops-maturity-model-teamcenter" },
+          { label: "Git Version Control", href: "/devops/git-version-control-teamcenter-config" },
+          { label: "All DevOps Guides →", href: "/devops" },
+        ],
+      },
+    ],
+  },
+  {
     label: "Resources",
     href: "/topics",
     columns: [
@@ -152,7 +188,7 @@ const megaMenu = [
           { label: "What Is PLM", href: "/topics/what-is-plm" },
           { label: "What Is Teamcenter", href: "/topics/what-is-teamcenter" },
           { label: "Implementation Cost", href: "/topics/teamcenter-implementation-cost" },
-          { label: "Implementation Timeline", href: "/topics/teamcenter-implementation-timeline" },
+          { label: "Data Migration Cost", href: "/topics/teamcenter-data-migration-cost" },
           { label: "PLM ROI", href: "/topics/plm-roi" },
           { label: "All Topics →", href: "/topics" },
         ],

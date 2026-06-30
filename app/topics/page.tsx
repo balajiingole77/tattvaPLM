@@ -53,6 +53,36 @@ const topicGroups = [
     topics: [
       { slug: "ebom-mbom-management", title: "EBOM to MBOM Management", desc: "How engineering BOM becomes manufacturing BOM in Teamcenter — transformation, change, and ERP transfer." },
       { slug: "bom-management-best-practices", title: "BOM Management Best Practices", desc: "Part numbering, single source of truth, revision governance, completeness standards, and BOM audits." },
+      { slug: "bom-data-validation-migration", title: "BOM Data Validation for Migration", desc: "Structural integrity checks and quantity reconciliation before cutover." },
+    ],
+  },
+  {
+    category: "Data Migration",
+    topics: [
+      { slug: "teamcenter-data-migration-cost", title: "Data Migration Cost", desc: "Budget ranges by source system, data volume, and cleanup scope." },
+      { slug: "teamcenter-migration-timeline", title: "Migration Timeline", desc: "Realistic phase-by-phase timelines for PLM data migration." },
+      { slug: "data-migration-risk-assessment", title: "Migration Risk Assessment", desc: "Data quality scoring and structural mapping ambiguity evaluation." },
+      { slug: "choosing-migration-tool-vendor", title: "Choosing a Migration Tool/Vendor", desc: "Custom tooling vs. generic ETL vs. vendor platforms." },
+      { slug: "legacy-pdm-data-cleanup", title: "Legacy PDM Data Cleanup", desc: "Deduplication, metadata reconstruction, and what to leave behind." },
+      { slug: "migration-cutover-strategy", title: "Migration Cutover Strategy", desc: "Freeze windows, delta migration, and rollback planning." },
+    ],
+  },
+  {
+    category: "Testing & DevOps",
+    topics: [
+      { slug: "plm-test-automation-roi", title: "PLM Test Automation ROI", desc: "Quantifying what automated testing actually saves." },
+      { slug: "test-coverage-teamcenter", title: "Test Coverage Strategy", desc: "Risk-weighted coverage instead of chasing 100%." },
+      { slug: "shift-left-testing-plm", title: "Shift-Left Testing for PLM", desc: "Catching configuration defects while they're cheap to fix." },
+      { slug: "azure-devops-for-plm-roi", title: "Azure DevOps for PLM ROI", desc: "Building the business case for DevOps investment." },
+      { slug: "teamcenter-devops-adoption", title: "DevOps Adoption Roadmap", desc: "Sequencing change so it actually takes hold." },
+      { slug: "ci-cd-maturity-plm", title: "CI/CD Maturity Assessment", desc: "A practical self-assessment across four dimensions." },
+    ],
+  },
+  {
+    category: "Platform & Integration",
+    topics: [
+      { slug: "platform-utility-scripts-teamcenter", title: "Platform Utility Scripts", desc: "Bulk updates, orphan detection, and environment comparison." },
+      { slug: "work-order-integration-patterns", title: "Work Order Integration Patterns", desc: "Keeping work orders aligned with released configuration." },
     ],
   },
 ];

@@ -16,6 +16,712 @@ type TopicData = {
 };
 
 const topics: Record<string, TopicData> = {
+  "teamcenter-data-migration-cost": {
+    metaTitle: "Teamcenter Data Migration Cost — Budget Guide | Tattva PLM",
+    metaDescription:
+      "What does a Teamcenter PLM data migration actually cost? Budget ranges by source system, data volume, and cleanup scope from migration practitioners.",
+    h1: "Teamcenter Data Migration Cost",
+    tagline: "What to budget for moving your legacy PLM/PDM data into Teamcenter.",
+    body: [
+      {
+        heading: "Cost drivers that matter more than data volume",
+        content:
+          "Raw record count is a weak predictor of migration cost. The real drivers are data quality (how much cleanup is needed before data is migration-ready), structural complexity (how cleanly the source system's model maps to TC's Item/BOM model), and whether change history needs to migrate live or can be archived. Two migrations with similar item counts can differ by 3x in cost based on these factors alone.",
+      },
+      {
+        heading: "Typical budget ranges by source system",
+        content:
+          "Migrations from structurally similar systems (Arena, SolidWorks PDM) with clean data typically run $40K–$120K for mid-market scope. Migrations from structurally different systems (Windchill, ENOVIA) or with significant data quality issues (file vaults, SharePoint, Excel BOMs) typically run $100K–$350K. Enterprise-scale, multi-site migrations with live change history can exceed $500K.",
+      },
+      {
+        heading: "Custom tooling vs. generic ETL platforms",
+        content:
+          "A purpose-built migration tool, written against your specific source schema and target BMIDE model, often costs less in total than licensing and configuring a generic ETL platform for a one-time migration — generic platforms carry licensing cost and a configuration learning curve that a focused custom tool avoids entirely.",
+      },
+      {
+        heading: "Where migrations go over budget",
+        content:
+          "The most common overrun cause is data quality discovered mid-migration that wasn't visible during initial source profiling — duplicate part numbers, broken assembly references, or inconsistent metadata that only surfaces once detailed mapping begins. Thorough upfront profiling reduces but doesn't eliminate this risk.",
+      },
+    ],
+    keyTakeaways: [
+      "Data quality and structural complexity predict cost better than raw record count",
+      "Clean migrations from structurally similar systems: $40K–$120K mid-market scope",
+      "Complex migrations (different structure, poor data quality): $100K–$350K+",
+      "A custom-built migration tool is often cheaper than licensing a generic ETL platform for a one-time job",
+      "Thorough source profiling before scoping reduces but doesn't eliminate budget overrun risk",
+    ],
+    relatedTopics: [
+      { label: "Migration Cutover Strategy", href: "/topics/migration-cutover-strategy" },
+      { label: "Custom Data Migration Tool", href: "/solutions/custom-data-migration-tool" },
+      { label: "Implementation Cost", href: "/topics/teamcenter-implementation-cost" },
+    ],
+    faq: [
+      {
+        q: "Does data migration cost get included in the overall TC implementation budget?",
+        a: "It should be budgeted as a distinct line item, not absorbed into general implementation cost — migration scope and cost depend on source data characteristics that are independent of the TC configuration work, and treating them as one blended estimate is a common source of inaccurate budgeting.",
+      },
+    ],
+  },
+
+  "teamcenter-migration-timeline": {
+    metaTitle: "Teamcenter Data Migration Timeline Guide | Tattva PLM",
+    metaDescription:
+      "Realistic timelines for Teamcenter data migration projects — profiling, mapping, dry run, and cutover phases by source system and data complexity.",
+    h1: "Teamcenter Migration Timeline",
+    tagline: "How long a PLM data migration actually takes, phase by phase.",
+    body: [
+      {
+        heading: "Four-phase migration timeline",
+        content:
+          "Most migrations follow four phases: source profiling (2–4 weeks), mapping and tooling design (3–6 weeks), dry-run migration and validation (4–8 weeks, often iterative), and final cutover (1–2 weeks plus a freeze window). Total timeline ranges from 10 weeks for simple, clean migrations to 6+ months for complex multi-site programs.",
+      },
+      {
+        heading: "Why dry runs take longer than expected",
+        content:
+          "The dry-run phase is rarely a single pass — it's usually iterative: run the migration into a test environment, have engineering validate a sample, fix discovered issues in the mapping logic, and re-run. Budgeting for 2–3 dry-run iterations rather than one is more realistic and avoids schedule surprise.",
+      },
+      {
+        heading: "Parallel vs. sequential with TC implementation",
+        content:
+          "When migration accompanies a broader TC implementation, running data migration in parallel with configuration work (rather than waiting for configuration to finish first) keeps the overall project timeline shorter — but requires the target data model to be stable enough that migration mapping doesn't need to be redone if configuration changes mid-project.",
+      },
+      {
+        heading: "Cutover window planning",
+        content:
+          "The final cutover — migrating any data created since the last dry run and switching the legacy system to read-only — typically needs a defined freeze window of a few days to two weeks depending on data volume and source system extraction speed. Planning this around a low-activity period (weekend, holiday) reduces business disruption.",
+      },
+    ],
+    keyTakeaways: [
+      "Simple migrations: 10–14 weeks total; complex multi-site migrations: 6+ months",
+      "Budget for 2–3 dry-run iterations, not a single pass",
+      "Running migration in parallel with TC configuration shortens overall timeline if the data model is stable",
+      "Plan the cutover freeze window around a low-business-activity period",
+    ],
+    relatedTopics: [
+      { label: "Data Migration Cost", href: "/topics/teamcenter-data-migration-cost" },
+      { label: "Migration Cutover Strategy", href: "/topics/migration-cutover-strategy" },
+      { label: "Implementation Timeline", href: "/topics/teamcenter-implementation-timeline" },
+    ],
+    faq: [
+      {
+        q: "Can data migration be compressed if we need to go live faster?",
+        a: "Compressing source profiling or dry-run validation is the highest-risk way to shorten the timeline — these phases exist specifically to catch issues before cutover. A safer compression lever is narrowing migration scope (migrating only active programs, archiving the rest) rather than cutting validation time.",
+      },
+    ],
+  },
+
+  "data-migration-risk-assessment": {
+    metaTitle: "Data Migration Risk Assessment for Teamcenter | Tattva PLM",
+    metaDescription:
+      "How to assess risk before a Teamcenter data migration — data quality scoring, structural complexity evaluation, and a risk-based migration plan.",
+    h1: "Data Migration Risk Assessment",
+    tagline: "Knowing what could go wrong before you commit to a migration plan.",
+    body: [
+      {
+        heading: "Why migrations need a dedicated risk assessment",
+        content:
+          "Data migration risk is different from general implementation risk — it concentrates around data quality, structural mapping ambiguity, and irreversibility once legacy systems are decommissioned. A dedicated risk assessment, run during source profiling, surfaces these risks early enough to plan around them rather than discovering them mid-migration.",
+      },
+      {
+        heading: "Data quality scoring",
+        content:
+          "We score source data across dimensions: completeness (missing required fields), uniqueness (duplicate part numbers or items), referential integrity (BOM references pointing to non-existent items), and consistency (the same physical part represented differently across records). Each dimension gets a risk rating that directly informs migration effort estimates.",
+      },
+      {
+        heading: "Structural mapping ambiguity",
+        content:
+          "Risk increases wherever the source system's data model doesn't map cleanly to TC's Item/Revision/BOM model — these ambiguous mapping points need explicit design decisions documented and reviewed before migration tooling is built, not resolved ad-hoc during development.",
+      },
+      {
+        heading: "Irreversibility planning",
+        content:
+          "Once a legacy system is decommissioned post-migration, going back to fix a missed migration issue becomes much harder. The risk assessment should identify which data elements are safe to leave the legacy system live for (as a fallback reference) for a defined period after cutover, and which can be decommissioned immediately.",
+      },
+    ],
+    keyTakeaways: [
+      "Migration risk concentrates around data quality, mapping ambiguity, and post-cutover irreversibility",
+      "Score data quality across completeness, uniqueness, referential integrity, and consistency dimensions",
+      "Document and review ambiguous structural mapping decisions before building migration tooling",
+      "Keep select legacy data accessible read-only for a defined period after cutover as a safety net",
+    ],
+    relatedTopics: [
+      { label: "Data Migration Cost", href: "/topics/teamcenter-data-migration-cost" },
+      { label: "Legacy PDM Data Cleanup", href: "/topics/legacy-pdm-data-cleanup" },
+      { label: "BOM Data Validation", href: "/topics/bom-data-validation-migration" },
+    ],
+    faq: [
+      {
+        q: "Who should be involved in a data migration risk assessment?",
+        a: "Engineering representatives who understand the data's real-world meaning, the TC architect designing the target data model, and the migration tooling team — risk assessment requires both domain knowledge of the source data and technical understanding of the target structure.",
+      },
+    ],
+  },
+
+  "plm-test-automation-roi": {
+    metaTitle: "PLM Test Automation ROI for Teamcenter | Tattva PLM",
+    metaDescription:
+      "Measuring the return on investment of Playwright and automated testing for Teamcenter. Time saved, defects caught earlier, and the real payback math.",
+    h1: "PLM Test Automation ROI",
+    tagline: "Quantifying what automated testing actually saves a Teamcenter organization.",
+    body: [
+      {
+        heading: "The manual testing cost baseline",
+        content:
+          "Before quantifying automation ROI, baseline the cost of manual regression testing — how many person-hours does a full manual regression pass take, and how often is it run (or skipped due to time pressure)? Organizations often discover manual regression is being skipped or abbreviated before releases specifically because of its time cost — meaning the real baseline cost is the cost of undetected defects, not just testing hours.",
+      },
+      {
+        heading: "Direct time savings",
+        content:
+          "A manual regression pass that takes a tester 3 days can often run as an automated Playwright suite in under an hour. For organizations releasing TC changes monthly, this difference alone — 3 days of tester time saved per release, 12 times per year — typically pays back the automation investment within the first year for mid-sized test suites.",
+      },
+      {
+        heading: "Defects caught earlier, not just faster",
+        content:
+          "The less visible but often larger ROI driver is defects caught in CI before reaching production, versus discovered by users after deployment. The cost of a production defect (user-reported, requiring investigation, hotfix, and redeployment) is consistently several times higher than the cost of the same defect caught by an automated test gate before merge.",
+      },
+      {
+        heading: "Realistic payback timeline",
+        content:
+          "Building a comprehensive TC test automation suite (Playwright UI, API, and integration layers) is itself an investment — typically 8–16 weeks of initial build effort. Organizations releasing TC changes frequently (monthly or more) see payback within 6–12 months; organizations releasing quarterly see a longer payback period but still positive ROI over 2–3 years.",
+      },
+    ],
+    keyTakeaways: [
+      "Baseline manual testing cost honestly — including the cost of testing that gets skipped under time pressure",
+      "Direct time savings alone often justify automation investment within the first year for frequent-release organizations",
+      "Defects caught pre-production cost significantly less than defects discovered after deployment",
+      "Initial automation build (8–16 weeks) pays back faster for organizations with frequent release cadence",
+    ],
+    relatedTopics: [
+      { label: "PLM ROI", href: "/topics/plm-roi" },
+      { label: "Playwright AWC Testing", href: "/solutions/playwright-active-workspace" },
+      { label: "Shift-Left Testing", href: "/topics/shift-left-testing-plm" },
+    ],
+    faq: [
+      {
+        q: "How do we calculate ROI for our specific TC test automation investment?",
+        a: "Compare the fully-loaded cost of your current manual testing approach (hours × tester cost × release frequency) plus an estimated cost of typical production defects, against the automation build cost plus ongoing maintenance — most organizations find the comparison favors automation once release frequency exceeds roughly quarterly.",
+      },
+    ],
+  },
+
+  "azure-devops-for-plm-roi": {
+    metaTitle: "Azure DevOps for PLM — ROI and Business Case | Tattva PLM",
+    metaDescription:
+      "Building the business case for Azure DevOps adoption in a Teamcenter organization. Deployment frequency, incident reduction, and team productivity gains.",
+    h1: "Azure DevOps for PLM ROI",
+    tagline: "Building the business case for DevOps investment in your TC environment.",
+    body: [
+      {
+        heading: "What changes when TC delivery moves to Azure DevOps",
+        content:
+          "Before Azure DevOps adoption, most TC organizations deploy configuration changes manually and infrequently — often monthly or less, with each deployment carrying meaningful risk and requiring a TC administrator's dedicated attention. After adoption, deployment frequency typically increases (smaller, more frequent, lower-risk changes) while deployment effort per change decreases.",
+      },
+      {
+        heading: "Quantifying deployment effort reduction",
+        content:
+          "Manual BMIDE deployment with verification typically takes a TC administrator 2–4 hours per change, including the verification checking that often happens informally. Scripted, pipeline-driven deployment reduces hands-on time to minutes, with automated test gates replacing manual verification — the administrator's time shifts from repetitive execution to higher-value configuration design work.",
+      },
+      {
+        heading: "Incident reduction from automated gating",
+        content:
+          "Organizations that add automated test gates to their deployment pipeline consistently report fewer production incidents caused by configuration changes — because issues that previously reached production (and required incident response, investigation, and hotfix) are caught by the automated gate before deployment instead.",
+      },
+      {
+        heading: "Building the business case",
+        content:
+          "A practical business case combines: administrator time saved per deployment × deployment frequency, estimated incident reduction × average incident cost, and faster time-to-value for new TC capabilities reaching users. This combination usually shows positive ROI within 6–18 months for organizations doing TC configuration changes regularly.",
+      },
+    ],
+    keyTakeaways: [
+      "Manual deployment effort (2–4 hours per change) drops to minutes with scripted, pipeline-driven deployment",
+      "Automated test gates reduce production incidents caused by configuration changes",
+      "Administrator time shifts from repetitive execution to higher-value configuration design work",
+      "Most TC organizations doing regular configuration changes see positive ROI within 6–18 months",
+    ],
+    relatedTopics: [
+      { label: "DevOps Maturity Model", href: "/devops/devops-maturity-model-teamcenter" },
+      { label: "Teamcenter DevOps Adoption", href: "/topics/teamcenter-devops-adoption" },
+      { label: "Azure DevOps for TC", href: "/solutions/azure-devops" },
+    ],
+    faq: [
+      {
+        q: "Is Azure DevOps adoption worth it for a small TC environment with infrequent changes?",
+        a: "The ROI case is weaker for organizations making configuration changes only a few times a year — the upfront pipeline-building investment may not pay back as quickly. It's a stronger case for organizations with active, ongoing TC configuration and enhancement work.",
+      },
+    ],
+  },
+
+  "teamcenter-devops-adoption": {
+    metaTitle: "Teamcenter DevOps Adoption Roadmap | Tattva PLM",
+    metaDescription:
+      "A practical adoption roadmap for bringing DevOps practices to a Teamcenter organization — sequencing, change management, and avoiding common false starts.",
+    h1: "Teamcenter DevOps Adoption Roadmap",
+    tagline: "Sequencing the change so it actually takes hold, not just a pilot that fades.",
+    body: [
+      {
+        heading: "Why DevOps adoption stalls in PLM organizations",
+        content:
+          "The most common failure pattern is starting with an ambitious full CI/CD pilot on a single project, succeeding narrowly, and then failing to spread the practice organization-wide because the pilot didn't build the underlying habits (version control discipline, automated testing trust) that broader adoption depends on. Sequencing matters more than initial pilot scope.",
+      },
+      {
+        heading: "A realistic sequencing approach",
+        content:
+          "Start with version control for BMIDE and configuration artifacts organization-wide — this is achievable quickly and builds the foundational habit. Next, automate deployment for one low-risk change category. Then add automated testing gates. Only after these are working reliably should you expand to full CI/CD across all change types — each step earns the trust needed for the next.",
+      },
+      {
+        heading: "Change management, not just tooling",
+        content:
+          "TC administrators accustomed to direct production configuration changes need a deliberate transition to a Git-and-pipeline-based workflow — this is a meaningful change to daily habits, not just a new tool to learn. Underinvesting in this change management is a common reason DevOps tooling gets adopted on paper but bypassed in practice under deadline pressure.",
+      },
+      {
+        heading: "Measuring adoption progress",
+        content:
+          "Track concrete adoption metrics: percentage of configuration changes going through the pipeline versus made directly in production, deployment frequency trend, and time from change request to production deployment. These metrics make adoption progress visible and create accountability for sustaining the new practices.",
+      },
+    ],
+    keyTakeaways: [
+      "Sequencing matters more than pilot scope — build foundational habits before expanding broadly",
+      "Start with version control, then automated deployment for one change category, then test gates",
+      "Invest deliberately in change management for TC administrators' daily workflow, not just tooling rollout",
+      "Track concrete adoption metrics to make progress visible and create accountability",
+    ],
+    relatedTopics: [
+      { label: "DevOps Maturity Model", href: "/devops/devops-maturity-model-teamcenter" },
+      { label: "DevOps Team Structure", href: "/devops/devops-team-structure-plm" },
+      { label: "Azure DevOps for PLM ROI", href: "/topics/azure-devops-for-plm-roi" },
+    ],
+    faq: [
+      {
+        q: "How long does full DevOps adoption take for a TC organization?",
+        a: "Realistically 12–18 months from starting version control discipline to having reliable, automated CI/CD with test gates covering most change types — organizations that try to compress this timeline significantly tend to skip the trust-building steps and see lower long-term adoption.",
+      },
+    ],
+  },
+
+  "choosing-migration-tool-vendor": {
+    metaTitle: "Choosing a PLM Migration Tool or Vendor | Tattva PLM",
+    metaDescription:
+      "Evaluation criteria for selecting a PLM data migration tool or vendor — custom-built vs generic ETL, vendor experience, and red flags to watch for.",
+    h1: "Choosing a Migration Tool or Vendor",
+    tagline: "Custom tooling, generic ETL, or a vendor's proprietary platform — how to decide.",
+    body: [
+      {
+        heading: "Three approaches to migration tooling",
+        content:
+          "Organizations generally choose between three approaches: a custom-built migration tool written specifically against the source and target schema, a generic ETL platform (Talend, Informatica) configured for the migration, or a migration vendor's proprietary tool. Each has different cost, flexibility, and reusability trade-offs.",
+      },
+      {
+        heading: "When custom tooling wins",
+        content:
+          "For a one-time migration with a well-understood source system, custom tooling is usually faster to build and cheaper overall than licensing and learning a generic ETL platform — the platform's reusability advantage only pays off if you'll run many similar migrations, which most organizations doing a single PLM migration won't.",
+      },
+      {
+        heading: "When a generic ETL platform makes sense",
+        content:
+          "If your organization already has ETL platform expertise and licenses from other data integration work, and the migration team is already fluent in that platform, leveraging existing investment can be more efficient than building new custom tooling from scratch — the calculus changes based on what capability already exists internally.",
+      },
+      {
+        heading: "Vendor evaluation red flags",
+        content:
+          "Watch for vendors who haven't migrated from your specific source system before (generic 'PLM migration experience' isn't the same as experience with your source platform's specific data model quirks), proposals that don't include a dedicated data profiling phase, and fixed-price proposals made before any source data has actually been examined.",
+      },
+    ],
+    keyTakeaways: [
+      "Custom tooling usually wins for one-time migrations from well-understood source systems",
+      "Generic ETL platforms make sense when your organization already has the expertise and licenses",
+      "Verify vendor experience with your specific source system, not just generic PLM migration claims",
+      "Be wary of fixed-price migration proposals made before any source data profiling has occurred",
+    ],
+    relatedTopics: [
+      { label: "Custom Data Migration Tool", href: "/solutions/custom-data-migration-tool" },
+      { label: "How to Choose a PLM Partner", href: "/topics/how-to-choose-plm-implementation-partner" },
+      { label: "Data Migration Risk Assessment", href: "/topics/data-migration-risk-assessment" },
+    ],
+    faq: [
+      {
+        q: "Is a custom migration tool reusable for future migrations?",
+        a: "Partially — the extraction and validation logic specific to your source system isn't directly reusable for a different source, but the overall architecture pattern (profile, map, validate, load) and target-side TC loading logic often is, reducing cost for any subsequent migration from a different source.",
+      },
+    ],
+  },
+
+  "legacy-pdm-data-cleanup": {
+    metaTitle: "Legacy PDM Data Cleanup Before Migration | Tattva PLM",
+    metaDescription:
+      "Cleaning up legacy PDM/PLM data before a Teamcenter migration — deduplication, metadata reconstruction, and deciding what not to migrate at all.",
+    h1: "Legacy PDM Data Cleanup",
+    tagline: "Deciding what to clean, what to fix during migration, and what to leave behind.",
+    body: [
+      {
+        heading: "Clean before, during, or never",
+        content:
+          "Not every data quality issue needs fixing before migration starts — some are more efficiently fixed by automated migration scripts during the load process, and some data is better left in the legacy archive entirely rather than cleaned and migrated. The cleanup strategy should be a deliberate triage, not a blanket 'clean everything first' policy that delays migration unnecessarily.",
+      },
+      {
+        heading: "Deduplication strategy",
+        content:
+          "Duplicate items — the same physical part with multiple part numbers across legacy records — should be resolved through a structured deduplication pass before migration, since duplicates that migrate as-is just move the data quality problem into TC rather than solving it. Engineering review is required for ambiguous duplicate candidates; automated matching handles the obvious cases.",
+      },
+      {
+        heading: "What to deliberately leave behind",
+        content:
+          "Obsolete programs with no active production relevance, superseded document versions beyond what's needed for traceability, and data for discontinued products are often better archived in a read-only legacy reference system than migrated into TC — migrating everything 'just in case' adds migration cost and clutters the new system without proportional value.",
+      },
+      {
+        heading: "Metadata reconstruction for poorly tagged data",
+        content:
+          "Legacy data with inconsistent or missing metadata (common in file-vault and SharePoint sources) needs a reconstruction pass — often combining automated pattern matching (parsing filenames, cross-referencing spreadsheets) with manual engineering review for ambiguous cases — before it's usable as structured TC data.",
+      },
+    ],
+    keyTakeaways: [
+      "Cleanup strategy should be a deliberate triage — what to fix before, during, or never migrate — not blanket policy",
+      "Deduplicate before migration; duplicates that migrate as-is just relocate the data quality problem",
+      "Deliberately archive obsolete, superseded, or discontinued-product data rather than migrating everything",
+      "Metadata reconstruction combines automated pattern matching with manual review for ambiguous cases",
+    ],
+    relatedTopics: [
+      { label: "Data Migration Risk Assessment", href: "/topics/data-migration-risk-assessment" },
+      { label: "BOM Data Validation", href: "/topics/bom-data-validation-migration" },
+      { label: "Data Extraction", href: "/solutions/data-extraction" },
+    ],
+    faq: [
+      {
+        q: "How do we decide what data not to migrate?",
+        a: "Apply a business relevance test: is this data needed for active products, regulatory traceability, or warranty/service obligations? If not, archiving it in read-only legacy storage rather than migrating is usually the more cost-effective choice.",
+      },
+    ],
+  },
+
+  "bom-data-validation-migration": {
+    metaTitle: "BOM Data Validation for PLM Migration | Tattva PLM",
+    metaDescription:
+      "Validating BOM data during a Teamcenter migration — structural integrity checks, quantity reconciliation, and sign-off criteria before cutover.",
+    h1: "BOM Data Validation for Migration",
+    tagline: "Confirming migrated BOMs are correct before you trust them in production.",
+    body: [
+      {
+        heading: "Why BOM validation needs to be systematic",
+        content:
+          "A migrated BOM that looks structurally complete can still contain subtle errors — wrong quantities, missing optional components, or incorrect parent-child relationships — that aren't visible from a casual review. Systematic validation compares migrated BOM data against the source system programmatically, not just spot-checking a sample by eye.",
+      },
+      {
+        heading: "Structural integrity checks",
+        content:
+          "Automated validation should confirm: every BOM line in the source has a corresponding line in the migrated TC structure, parent-child relationships match exactly, and no orphaned items exist (items with no BOM relationship that should have one). These checks run as scripts comparing source extract to TC query results, not manual comparison.",
+      },
+      {
+        heading: "Quantity and unit of measure reconciliation",
+        content:
+          "Quantity mismatches and unit of measure inconsistencies (the source system using 'EA' where TC configuration expects 'PC', for example) are common migration defects that structural checks alone miss — dedicated quantity reconciliation comparing total component counts per assembly catches these.",
+      },
+      {
+        heading: "Engineering sign-off sampling",
+        content:
+          "Beyond automated checks, a sample of migrated BOMs — weighted toward the most complex and most business-critical assemblies — should get engineering review and sign-off before cutover. Automated validation catches systematic errors; engineering review catches semantic correctness that automation can't judge.",
+      },
+    ],
+    keyTakeaways: [
+      "Validate BOM data programmatically by comparing source extract to TC query results, not by visual spot-check",
+      "Check structural integrity, parent-child relationships, and orphaned items as automated tests",
+      "Reconcile quantities and units of measure explicitly — these are common migration defects",
+      "Combine automated validation with engineering sign-off sampling weighted toward critical assemblies",
+    ],
+    relatedTopics: [
+      { label: "BOM Management Best Practices", href: "/topics/bom-management-best-practices" },
+      { label: "Migration Cutover Strategy", href: "/topics/migration-cutover-strategy" },
+      { label: "EBOM to MBOM", href: "/topics/ebom-mbom-management" },
+    ],
+    faq: [
+      {
+        q: "What percentage of migrated BOMs should get manual engineering review?",
+        a: "We typically recommend 100% automated validation of all BOMs, with manual engineering review sampling of 10–20% weighted toward the most complex and business-critical assemblies, rather than attempting full manual review of every BOM, which is rarely practical at scale.",
+      },
+    ],
+  },
+
+  "migration-cutover-strategy": {
+    metaTitle: "Migration Cutover Strategy for Teamcenter | Tattva PLM",
+    metaDescription:
+      "Planning the cutover from legacy PLM/PDM to Teamcenter — freeze windows, delta migration, rollback planning, and go-live verification.",
+    h1: "Migration Cutover Strategy",
+    tagline: "The final, highest-stakes step in a data migration project.",
+    body: [
+      {
+        heading: "Why cutover needs its own dedicated plan",
+        content:
+          "Everything before cutover — profiling, mapping, dry runs — happens with the legacy system still live and recoverable if something goes wrong. Cutover is the point where the legacy system transitions to read-only and TC becomes the system of record; this irreversibility (or at least high cost of reversal) is what makes cutover planning its own distinct, high-stakes activity.",
+      },
+      {
+        heading: "Freeze window and delta migration",
+        content:
+          "Cutover requires a defined freeze period — no new changes in the legacy system — during which a final delta migration captures any data created since the last dry run, followed by validation of the delta before go-live. Freeze window length depends on data volume and extraction speed, typically a few days to two weeks.",
+      },
+      {
+        heading: "Go-live verification before declaring success",
+        content:
+          "Before declaring cutover complete, run the same validation checks used during dry runs against the final migrated data, plus a smoke test of key TC workflows with the newly migrated data — declaring success based on the migration script completing without errors, without this verification step, is how migration defects reach production undetected.",
+      },
+      {
+        heading: "Rollback planning even when you don't expect to use it",
+        content:
+          "Define explicitly what rollback means for this migration — is it feasible to revert to the legacy system if cutover validation fails, or is the realistic fallback a forward-fix of specific migrated data issues? Knowing this answer before cutover, not during a crisis, determines how cutover day decisions get made under pressure.",
+      },
+    ],
+    keyTakeaways: [
+      "Cutover is the irreversible (or high-cost-to-reverse) step — plan it as its own dedicated activity",
+      "Define an explicit freeze window and run a final delta migration capturing changes since the last dry run",
+      "Run full validation and workflow smoke tests against migrated data before declaring cutover complete",
+      "Decide whether rollback is realistically feasible before cutover day, not during a crisis",
+    ],
+    relatedTopics: [
+      { label: "Migration Timeline", href: "/topics/teamcenter-migration-timeline" },
+      { label: "BOM Data Validation", href: "/topics/bom-data-validation-migration" },
+      { label: "Go-Live Support", href: "/topics/teamcenter-go-live-support" },
+    ],
+    faq: [
+      {
+        q: "How long should the legacy system stay accessible after cutover?",
+        a: "We typically recommend keeping the legacy system available in read-only mode for 30–90 days post-cutover as a reference safety net, even though TC is the system of record from go-live — this gives a window to resolve any data discrepancies discovered after go-live without data loss.",
+      },
+    ],
+  },
+
+  "test-coverage-teamcenter": {
+    metaTitle: "Test Coverage Strategy for Teamcenter | Tattva PLM",
+    metaDescription:
+      "Defining adequate test coverage for a Teamcenter environment — what percentage of workflows need automated coverage and how to prioritize.",
+    h1: "Test Coverage Strategy for Teamcenter",
+    tagline: "What 'adequate' test coverage actually means for a TC environment.",
+    body: [
+      {
+        heading: "Why 100% coverage is the wrong target",
+        content:
+          "Pursuing exhaustive test coverage of every TC workflow and configuration permutation produces diminishing returns — the cost of maintaining tests for rarely-used administrative features exceeds the risk those features pose. Coverage strategy should be risk-weighted, concentrating depth where business impact and change frequency are highest.",
+      },
+      {
+        heading: "A risk-weighted coverage model",
+        content:
+          "We categorize TC functionality into three coverage tiers: critical path (BOM, change management, core workflows — comprehensive coverage, tested every release), important-but-stable (reporting, search — moderate coverage, tested per major version), and low-risk/rarely-changed (administrative screens — smoke-tested only). This concentrates testing investment where it matters most.",
+      },
+      {
+        heading: "Coverage across layers, not just UI",
+        content:
+          "Meaningful coverage spans UI (Playwright), API (SOA/ITK), and integration layers — a high UI test count with no API or integration coverage gives a false sense of comprehensive testing while leaving exactly the layer where many production incidents originate unvalidated.",
+      },
+      {
+        heading: "Measuring and communicating coverage",
+        content:
+          "Rather than a single 'percent code coverage' metric (which doesn't translate meaningfully to a configuration-driven system like TC), we report coverage as: percentage of critical-path business scenarios with automated test coverage, and time since each scenario's tests last ran and passed — metrics that are meaningful to non-technical stakeholders.",
+      },
+    ],
+    keyTakeaways: [
+      "100% test coverage is the wrong target — pursue risk-weighted coverage instead",
+      "Concentrate comprehensive coverage on critical-path workflows; smoke-test low-risk administrative areas",
+      "Meaningful coverage spans UI, API, and integration layers, not just UI test count",
+      "Report coverage as business-scenario coverage percentage, not a generic code coverage metric",
+    ],
+    relatedTopics: [
+      { label: "Regression Testing", href: "/testing/regression-testing-teamcenter" },
+      { label: "PLM Engineering Testing", href: "/solutions/plm-engineering-testing" },
+      { label: "Shift-Left Testing", href: "/topics/shift-left-testing-plm" },
+    ],
+    faq: [
+      {
+        q: "How do we know if our current TC test coverage is adequate?",
+        a: "Map your test suite against the risk-weighted tiers (critical path, important-but-stable, low-risk) and check for gaps in the critical-path tier specifically — gaps there carry the most risk regardless of overall test count, while a high overall count with critical-path gaps gives false confidence.",
+      },
+    ],
+  },
+
+  "shift-left-testing-plm": {
+    metaTitle: "Shift-Left Testing for PLM Configuration | Tattva PLM",
+    metaDescription:
+      "Applying shift-left testing principles to Teamcenter — catching BMIDE and workflow defects during development, not after deployment.",
+    h1: "Shift-Left Testing for PLM",
+    tagline: "Catching configuration defects while they're still cheap to fix.",
+    body: [
+      {
+        heading: "What shift-left means for TC configuration",
+        content:
+          "Shift-left testing means moving validation earlier in the development process — testing a BMIDE change in a developer's local or shared dev environment before it's even committed, rather than waiting for a dedicated QA phase after the change reaches a test environment. The earlier a defect is caught, the cheaper it is to fix.",
+      },
+      {
+        heading: "Local validation for BMIDE developers",
+        content:
+          "Where feasible, TC configuration developers should have access to a lightweight local or personal TC instance where they can validate BMIDE changes immediately, rather than relying solely on a shared test environment that may be busy with other testing activity or several changes behind.",
+      },
+      {
+        heading: "Automated checks at commit time",
+        content:
+          "Pre-commit or pull-request-triggered automated checks — schema validation, basic smoke tests against a disposable test instance — catch a meaningful subset of defects before a human reviewer even looks at the change, shifting that validation left from a later manual QA phase to an automated, immediate check.",
+      },
+      {
+        heading: "Cultural shift required",
+        content:
+          "Shift-left testing requires TC configuration developers to take on testing responsibility that may have previously belonged entirely to a separate QA function — this is a process and skills change, not just tooling, and needs explicit support (training, time allocation) to take hold rather than being treated as an unstated expectation.",
+      },
+    ],
+    keyTakeaways: [
+      "Catching defects earlier in development is consistently cheaper than catching them in a later QA phase",
+      "Give BMIDE developers access to local or lightweight personal test instances for immediate validation",
+      "Automate commit-time or PR-triggered checks to catch a subset of defects before manual review",
+      "Shift-left requires a deliberate cultural and skills change, not just new tooling",
+    ],
+    relatedTopics: [
+      { label: "CI/CD Test Gates", href: "/testing/ci-cd-test-gates-teamcenter" },
+      { label: "Functional Testing for BMIDE", href: "/testing/functional-testing-bmide" },
+      { label: "Test Coverage Strategy", href: "/topics/test-coverage-teamcenter" },
+    ],
+    faq: [
+      {
+        q: "Is shift-left testing realistic without dedicated local TC environments for every developer?",
+        a: "Yes — even without per-developer local instances, shifting validation to immediately after a BMIDE change is committed (rather than waiting for a periodic QA cycle) captures most of the benefit. Per-developer local environments are an enhancement, not a prerequisite.",
+      },
+    ],
+  },
+
+  "ci-cd-maturity-plm": {
+    metaTitle: "CI/CD Maturity Assessment for PLM Teams | Tattva PLM",
+    metaDescription:
+      "Assessing your PLM organization's CI/CD maturity for Teamcenter — a practical self-assessment covering pipelines, testing, and release practices.",
+    h1: "CI/CD Maturity Assessment for PLM",
+    tagline: "A practical self-assessment to identify where your TC delivery process stands.",
+    body: [
+      {
+        heading: "Why a structured self-assessment helps",
+        content:
+          "Without a structured framework, it's easy for a PLM organization to believe it has 'good DevOps practices' based on having a pipeline tool installed, while missing that test coverage, deployment automation, or release discipline are still immature. A structured assessment across multiple dimensions surfaces gaps that a single impression misses.",
+      },
+      {
+        heading: "Dimensions worth assessing",
+        content:
+          "Assess separately: version control discipline (is all configuration in Git, reviewed via pull request?), deployment automation (scripted or manual?), test automation coverage (what percentage of critical workflows have automated tests?), and release process discipline (defined cadence and rollback plan, or ad-hoc?). Maturity often varies significantly across these dimensions even within one organization.",
+      },
+      {
+        heading: "Common maturity mismatches",
+        content:
+          "A frequent pattern is strong version control discipline paired with weak test automation — configuration is tracked in Git, but deployment still depends on manual testing, limiting how much deployment frequency can actually increase regardless of pipeline tooling sophistication. Identifying this kind of mismatch points directly at where to invest next.",
+      },
+      {
+        heading: "Using the assessment to prioritize investment",
+        content:
+          "Rather than investing further in the dimension that's already strongest (often pipeline tooling, since it's the most visible), the assessment should redirect investment toward the weakest dimension — most commonly test automation coverage, which is less visible than pipeline tooling but usually the actual bottleneck on deployment frequency.",
+      },
+    ],
+    keyTakeaways: [
+      "A structured, multi-dimension assessment surfaces gaps a general impression of 'good DevOps' misses",
+      "Assess version control, deployment automation, test coverage, and release discipline separately",
+      "Maturity commonly varies significantly across dimensions — strong version control with weak testing is common",
+      "Direct investment toward the weakest dimension, usually test automation coverage, not the most visible one",
+    ],
+    relatedTopics: [
+      { label: "DevOps Maturity Model", href: "/devops/devops-maturity-model-teamcenter" },
+      { label: "Teamcenter DevOps Adoption", href: "/topics/teamcenter-devops-adoption" },
+      { label: "Test Coverage Strategy", href: "/topics/test-coverage-teamcenter" },
+    ],
+    faq: [
+      {
+        q: "How often should we redo this maturity assessment?",
+        a: "Annually is reasonable for most organizations, or after any major change in tooling or team structure — frequent reassessment isn't necessary since maturity improvements happen gradually over months, not weeks.",
+      },
+    ],
+  },
+
+  "platform-utility-scripts-teamcenter": {
+    metaTitle: "Platform Utility Scripts for Teamcenter Admins | Tattva PLM",
+    metaDescription:
+      "Common platform utility scripts that save Teamcenter administrators time — bulk attribute updates, orphan detection, and environment comparison tools.",
+    h1: "Platform Utility Scripts for Teamcenter",
+    tagline: "The small tools that make day-to-day TC administration dramatically faster.",
+    body: [
+      {
+        heading: "Why utility scripts matter beyond big projects",
+        content:
+          "Most of a TC administrator's time isn't spent on major BMIDE projects — it's spent on recurring small tasks: bulk-updating an attribute across thousands of items, finding orphaned objects cluttering the database, or comparing configuration between two environments to spot drift. Purpose-built utility scripts turn hours of manual work into minutes.",
+      },
+      {
+        heading: "Bulk attribute update tools",
+        content:
+          "A common need is updating an attribute value across a large set of items matching specific criteria — done manually item-by-item through the UI, this is impractical at scale. A scripted bulk updater using TC's SOA API, with built-in validation and a dry-run mode before committing changes, handles this safely and quickly.",
+      },
+      {
+        heading: "Orphan and data integrity finders",
+        content:
+          "Over years of operation, TC environments accumulate orphaned datasets, broken BOM references, and items in inconsistent lifecycle states — periodic automated scans that surface these issues let administrators clean them up proactively rather than discovering them when they cause a user-facing error.",
+      },
+      {
+        heading: "Environment comparison utilities",
+        content:
+          "Before promoting a configuration change, comparing the current state of two environments (test vs. production, for example) confirms they're aligned as expected — a scripted comparison tool that diffs BMIDE configuration, ACLs, and key reference data between environments catches drift that manual inspection would miss.",
+      },
+    ],
+    keyTakeaways: [
+      "Most TC admin time goes to recurring small tasks, not major projects — utility scripts target exactly this",
+      "Bulk attribute updaters with dry-run mode handle large-scale changes safely and quickly",
+      "Periodic orphan/integrity scans catch data cleanliness issues proactively rather than reactively",
+      "Environment comparison tools catch configuration drift before it causes a failed or inconsistent deployment",
+    ],
+    relatedTopics: [
+      { label: "Platform Utilities", href: "/solutions/platform-utilities" },
+      { label: "TC Health Check", href: "/solutions/teamcenter-health-check" },
+      { label: "Performance Tuning", href: "/topics/teamcenter-performance-tuning" },
+    ],
+    faq: [
+      {
+        q: "Are these utility scripts reusable across different TC organizations?",
+        a: "The core patterns (bulk update, orphan detection, environment diff) are reusable, but the specific implementation needs adaptation to each organization's BMIDE customization and item type model — we build a library of these patterns and adapt them per engagement rather than building from scratch each time.",
+      },
+    ],
+  },
+
+  "work-order-integration-patterns": {
+    metaTitle: "Work Order System Integration Patterns for TC | Tattva PLM",
+    metaDescription:
+      "Integration patterns for connecting Teamcenter engineering data to work order systems — ServiceNow, IFS, SAP PM, and Maximo synchronization approaches.",
+    h1: "Work Order Integration Patterns",
+    tagline: "Keeping work orders aligned with the current released engineering configuration.",
+    body: [
+      {
+        heading: "Why work order systems need TC integration",
+        content:
+          "Work order systems (ServiceNow, IFS, SAP PM, Maximo) manage maintenance, repair, and field service activity referencing specific equipment configurations — but the authoritative definition of what configuration a piece of equipment should have lives in TC's Configuration Management module. Without integration, work orders can reference outdated or incorrect configuration data.",
+      },
+      {
+        heading: "Common integration pattern: configuration push",
+        content:
+          "The most common pattern pushes released configuration changes from TC to the work order system when an ECO affecting in-service equipment is released — ensuring field service and maintenance work orders reference the current, correct as-maintained configuration rather than a stale snapshot from when the equipment was originally deployed.",
+      },
+      {
+        heading: "Serial-number-specific configuration tracking",
+        content:
+          "For equipment requiring serial-number-level configuration tracking (common in aerospace, defense, and complex industrial equipment), the integration must map TC's as-built/as-maintained configuration records to the specific serial number referenced in each work order — generic part-level integration isn't sufficient for this use case.",
+      },
+      {
+        heading: "Closing the loop: field data back to TC",
+        content:
+          "A more advanced integration pattern feeds field-reported issues and as-maintained configuration changes (parts replaced during a repair) back into TC, keeping the as-maintained record current — this closes the loop between engineering's released configuration and what's actually installed in the field, valuable for warranty analysis and future engineering changes.",
+      },
+    ],
+    keyTakeaways: [
+      "Work order systems need TC's configuration data to avoid referencing outdated equipment configurations",
+      "Push released configuration changes to the work order system when ECOs affect in-service equipment",
+      "Serial-number-level configuration tracking requires mapping at the specific unit level, not just part level",
+      "Closing the loop — feeding field-reported changes back to TC — keeps as-maintained records current",
+    ],
+    relatedTopics: [
+      { label: "Work Order System", href: "/solutions/work-order-system" },
+      { label: "Configuration Management Module", href: "/modules/configuration-management" },
+      { label: "Service Lifecycle Management", href: "/modules/service-lifecycle-management" },
+    ],
+    faq: [
+      {
+        q: "Does this integration work with any work order system, or only specific platforms?",
+        a: "The pattern is general — push configuration on release, map at the serial number level, optionally close the loop — but the specific implementation differs per platform (ServiceNow, IFS, SAP PM, Maximo) based on each system's API and data model. We build the connector against your specific work order platform.",
+      },
+    ],
+  },
+
   "teamcenter-implementation-cost": {
     metaTitle: "Teamcenter Implementation Cost — What to Budget | Tattva PLM",
     metaDescription:

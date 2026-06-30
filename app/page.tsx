@@ -172,7 +172,7 @@ export default function Home() {
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-navy mb-3">Explore Everything</h2>
             <p className="text-slate-500 max-w-xl mx-auto">
-              100+ pages of Teamcenter expertise — modules, integrations, industries, comparisons, and practitioner guides.
+              200+ pages of Teamcenter expertise — modules, integrations, migration guides, testing, DevOps, and more.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -180,9 +180,30 @@ export default function Home() {
               {
                 href: "/solutions",
                 label: "PLM Services",
-                count: "16 services",
-                desc: "Implementation, customization, integration, migration, training, and managed services.",
+                count: "27 services",
+                desc: "Migration tooling, testing, DevOps, implementation, customization, and managed services.",
                 color: "bg-blue-50 text-blue-700",
+              },
+              {
+                href: "/migrate-from",
+                label: "Migration Guides",
+                count: "12 source systems",
+                desc: "Source-specific guidance for moving to Teamcenter from Windchill, Agile, ENOVIA, and more.",
+                color: "bg-orange-50 text-orange-700",
+              },
+              {
+                href: "/testing",
+                label: "Testing Guides",
+                count: "15 guides",
+                desc: "Playwright automation, regression, performance testing, and CI/CD test gates for TC.",
+                color: "bg-rose-50 text-rose-700",
+              },
+              {
+                href: "/devops",
+                label: "DevOps Guides",
+                count: "15 guides",
+                desc: "YAML pipelines, BMIDE CI/CD, infrastructure as code, and release management.",
+                color: "bg-indigo-50 text-indigo-700",
               },
               {
                 href: "/modules",
@@ -192,6 +213,13 @@ export default function Home() {
                 color: "bg-purple-50 text-purple-700",
               },
               {
+                href: "/integrations",
+                label: "Integrations",
+                count: "25 systems",
+                desc: "CAD, ERP, MES, ALM, and DevOps/testing tool integrations with Teamcenter.",
+                color: "bg-amber-50 text-amber-700",
+              },
+              {
                 href: "/industries",
                 label: "Industries",
                 count: "14 industries",
@@ -199,24 +227,17 @@ export default function Home() {
                 color: "bg-green-50 text-green-700",
               },
               {
-                href: "/integrations",
-                label: "Integrations",
-                count: "15 systems",
-                desc: "CAD, ERP, MES, ALM, and collaboration tool integrations with Teamcenter.",
-                color: "bg-amber-50 text-amber-700",
-              },
-              {
                 href: "/compare",
-                label: "PLM Comparisons",
-                count: "10 comparisons",
-                desc: "Teamcenter vs Windchill, ENOVIA, Agile, Aras, and others — honest assessments.",
+                label: "Comparisons",
+                count: "20 comparisons",
+                desc: "PLM platforms, testing tools, CI/CD platforms, and migration approaches compared.",
                 color: "bg-red-50 text-red-700",
               },
               {
                 href: "/topics",
                 label: "PLM Topics",
-                count: "18 guides",
-                desc: "Implementation cost, ROI, cloud vs on-premise, EBOM/MBOM, adoption, and more.",
+                count: "33 guides",
+                desc: "Implementation, migration, testing ROI, DevOps adoption, BOM management, and more.",
                 color: "bg-cyan-50 text-cyan-700",
               },
               {

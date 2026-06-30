@@ -4,11 +4,11 @@ import Link from "next/link";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tattvaplm.com";
 
 export const metadata: Metadata = {
-  title: "Teamcenter vs Other PLM Platforms — Comparisons | Tattva PLM",
+  title: "Teamcenter Comparisons — Platforms, Tools & Tooling | Tattva PLM",
   description:
-    "Honest comparisons of Teamcenter against Windchill, ENOVIA, Agile PLM, Arena, Aras, SAP PLM, and more. Help choosing the right PLM platform for your program.",
+    "Honest comparisons of Teamcenter against other PLM platforms, plus testing tools, CI/CD platforms, and migration approaches — Windchill, ENOVIA, Playwright, Jenkins, and more.",
   alternates: { canonical: `${SITE_URL}/compare` },
-  openGraph: { title: "Teamcenter PLM Comparisons | Tattva PLM", url: `${SITE_URL}/compare` },
+  openGraph: { title: "Teamcenter Comparisons | Tattva PLM", url: `${SITE_URL}/compare` },
 };
 
 const comparisons = [
@@ -22,6 +22,16 @@ const comparisons = [
   { slug: "teamcenter-vs-dassault-3dx", vs: "Dassault 3DX", desc: "Teamcenter vs. 3DEXPERIENCE platform — comparing CATIA V6, manufacturing, and enterprise scope." },
   { slug: "teamcenter-vs-aras-vs-windchill", vs: "Aras vs Windchill", desc: "Three-way comparison: Teamcenter, Aras, and Windchill for mid-to-large manufacturers." },
   { slug: "teamcenter-vs-propel", vs: "Propel PLM", desc: "TC vs. Propel Salesforce-native PLM — enterprise manufacturing vs. high-tech product companies." },
+  { slug: "playwright-vs-selenium-teamcenter", vs: "Playwright vs Selenium", desc: "Which browser automation framework fits Active Workspace testing better." },
+  { slug: "manual-vs-automated-testing-plm", vs: "Manual vs Automated Testing", desc: "Neither approach alone is sufficient — how mature TC programs split the two." },
+  { slug: "azure-devops-vs-jenkins-teamcenter", vs: "Azure DevOps vs Jenkins", desc: "Two capable CI/CD platforms — the right choice depends on existing toolchain." },
+  { slug: "custom-migration-tool-vs-vendor-tool", vs: "Custom Tool vs Vendor Platform", desc: "Building specifically for your migration vs configuring a general-purpose platform." },
+  { slug: "in-house-vs-outsourced-plm-testing", vs: "In-House vs Outsourced Testing", desc: "Building TC testing capability internally vs partnering with specialists." },
+  { slug: "yaml-vs-classic-pipelines-azure-devops", vs: "YAML vs Classic Pipelines", desc: "Why pipeline definition format matters for TC delivery governance." },
+  { slug: "git-vs-perforce-bmide", vs: "Git vs Perforce", desc: "Choosing a version control system for TC's XML-based configuration artifacts." },
+  { slug: "devops-vs-traditional-it-plm", vs: "DevOps vs Traditional IT", desc: "Two different philosophies for managing change in a TC environment." },
+  { slug: "etl-vs-custom-script-migration", vs: "ETL Platform vs Custom Script", desc: "Two technical approaches to moving data from a legacy system into Teamcenter." },
+  { slug: "teamcenter-migration-tool-vs-manual-migration", vs: "Migration Tool vs Manual Entry", desc: "For very small migrations, is building automated tooling even worth it?" },
 ];
 
 export default function ComparePage() {

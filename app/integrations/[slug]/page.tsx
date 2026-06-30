@@ -18,6 +18,379 @@ type IntegrationData = {
 };
 
 const integrations: Record<string, IntegrationData> = {
+  "jenkins": {
+    metaTitle: "Teamcenter Jenkins Integration — CI/CD Pipeline | Tattva PLM",
+    metaDescription:
+      "Integrate Jenkins with Teamcenter for automated BMIDE deployment and test execution. CI/CD pipeline patterns for PLM configuration delivery using Jenkins.",
+    h1: "Teamcenter + Jenkins Integration",
+    tagline: "Jenkins-driven CI/CD for Teamcenter configuration and test automation.",
+    intro:
+      "Jenkins remains a common CI/CD choice for organizations that built their automation stack before Azure DevOps or GitHub Actions became dominant, or that run a mixed-vendor toolchain. Integrating Jenkins with Teamcenter automates BMIDE deployment, triggers Playwright/API test suites, and gates promotion across environments — the same outcomes as an Azure DevOps pipeline, implemented with Jenkins's plugin-based architecture.",
+    whatWeIntegrate: [
+      "Jenkinsfile pipeline stages for BMIDE template build, deploy, and validation",
+      "Triggered Playwright and API test suite execution post-deployment",
+      "Git webhook triggers on BMIDE/workflow configuration repository commits",
+      "Environment-specific credential injection via Jenkins Credentials plugin",
+      "Build artifact promotion across dev/test/staging/production TC environments",
+      "Slack/email notification on pipeline failure for on-call visibility",
+    ],
+    integrationApproach:
+      "We implement TC pipelines in Jenkins using a declarative Jenkinsfile stored alongside BMIDE configuration in Git, with stages calling TC's command-line deployment utilities and our custom test automation framework. Jenkins agents are provisioned with the TC client tools and network access required to reach each target TC environment, with credentials scoped per-environment via the Credentials plugin rather than hardcoded in the pipeline.",
+    commonIssues: [
+      {
+        title: "Agent environment drift",
+        body: "Jenkins agents that aren't consistently provisioned can have different TC client tool versions, causing deployment scripts to behave inconsistently across runs. We containerize the agent environment to eliminate this drift.",
+      },
+      {
+        title: "Credential sprawl across jobs",
+        body: "Without centralized credential management, TC environment credentials get duplicated across multiple Jenkins jobs, making rotation error-prone. The Credentials plugin with scoped, shared credentials resolves this.",
+      },
+    ],
+    relatedIntegrations: [
+      { label: "GitHub Actions", href: "/integrations/github-actions" },
+      { label: "GitLab CI", href: "/integrations/gitlab-ci" },
+      { label: "Azure Boards", href: "/integrations/azure-boards" },
+    ],
+    faq: [
+      {
+        q: "Should we migrate from Jenkins to Azure DevOps for Teamcenter CI/CD?",
+        a: "Not necessarily. If your broader toolchain is already invested in Jenkins and it's meeting your needs, there's limited benefit in migrating purely for TC pipelines. We build TC automation against whichever CI/CD platform an organization already runs.",
+      },
+    ],
+  },
+
+  "github-actions": {
+    metaTitle: "Teamcenter GitHub Actions Integration | Tattva PLM",
+    metaDescription:
+      "Automate Teamcenter BMIDE deployment and Playwright testing with GitHub Actions. CI/CD workflow patterns for TC configuration delivery on GitHub.",
+    h1: "Teamcenter + GitHub Actions Integration",
+    tagline: "GitHub-native CI/CD workflows for Teamcenter configuration delivery.",
+    intro:
+      "For organizations standardizing source control and engineering workflow on GitHub, GitHub Actions provides a natural CI/CD layer for Teamcenter BMIDE deployment and test automation without introducing a separate pipeline platform. Workflows live in the same repository as the BMIDE configuration and test code they operate on, keeping the full delivery chain in one place.",
+    whatWeIntegrate: [
+      "GitHub Actions workflow YAML for BMIDE template build, deploy, and validation",
+      "Playwright test execution as a workflow job with artifact upload for test reports",
+      "Environment protection rules requiring manual approval before production deployment",
+      "Self-hosted runners with TC client tools for environments without public internet access",
+      "Status checks blocking pull request merge until automated tests pass",
+    ],
+    integrationApproach:
+      "We implement TC delivery as GitHub Actions workflows triggered on push to specific branches, using self-hosted runners (required when the target TC environment isn't reachable from GitHub's hosted runner network) configured with the necessary TC client tools and deployment scripts. GitHub Environments with required reviewers implement the approval gate before production deployment.",
+    commonIssues: [
+      {
+        title: "Hosted runners can't reach on-premise TC environments",
+        body: "GitHub's hosted runners run in GitHub's cloud and can't reach an on-premise TC server behind a corporate firewall. Self-hosted runners deployed within the corporate network resolve this.",
+      },
+      {
+        title: "Secrets management across multiple environments",
+        body: "Each target TC environment needs its own scoped credentials. GitHub Environments with environment-specific secrets, rather than repository-level secrets, keeps credentials properly isolated.",
+      },
+    ],
+    relatedIntegrations: [
+      { label: "Jenkins", href: "/integrations/jenkins" },
+      { label: "Azure Boards", href: "/integrations/azure-boards" },
+      { label: "Jira", href: "/integrations/jira" },
+    ],
+    faq: [
+      {
+        q: "Can GitHub Actions deploy to an on-premise Teamcenter environment?",
+        a: "Yes, using a self-hosted runner installed within your corporate network with access to the target TC servers. GitHub's hosted runners cannot reach environments behind a firewall, so self-hosted runners are required for most on-premise TC deployments.",
+      },
+    ],
+  },
+
+  "gitlab-ci": {
+    metaTitle: "Teamcenter GitLab CI Integration | Tattva PLM",
+    metaDescription:
+      "Build Teamcenter CI/CD pipelines with GitLab CI. BMIDE deployment automation, Playwright test stages, and environment promotion using .gitlab-ci.yml.",
+    h1: "Teamcenter + GitLab CI Integration",
+    tagline: "GitLab-native pipelines for Teamcenter configuration delivery.",
+    intro:
+      "Organizations running GitLab as their source control and DevOps platform extend the same toolchain to Teamcenter delivery through GitLab CI. A single .gitlab-ci.yml defines build, test, and deployment stages for BMIDE configuration, keeping pipeline definition, source code, and merge request review in one integrated platform.",
+    whatWeIntegrate: [
+      "Multi-stage .gitlab-ci.yml pipelines for BMIDE build, deploy, and test",
+      "GitLab Runners configured with TC client tools for each target environment",
+      "Merge request pipelines that validate BMIDE changes before merge approval",
+      "Manual deployment gates using GitLab's protected environments",
+      "Pipeline status badges and merge request integration for visibility",
+    ],
+    integrationApproach:
+      "We structure GitLab CI pipelines with distinct stages (build, deploy-test, test, deploy-staging, deploy-production) using GitLab's `rules` syntax to control which stages run on which branches or merge request events. Protected environments and required approvals gate the production deployment stage, with GitLab Runners — self-hosted within the corporate network — executing the actual TC deployment scripts.",
+    commonIssues: [
+      {
+        title: "Runner tagging misconfiguration",
+        body: "GitLab CI jobs route to runners by tag; if tags aren't configured correctly, a job intended for a TC-capable runner can be picked up by a generic runner lacking TC tools. Explicit tag matching per job prevents this.",
+      },
+      {
+        title: "Merge request pipeline scope creep",
+        body: "Running the full deployment pipeline on every merge request slows review cycles unnecessarily. We scope MR pipelines to build and test stages only, reserving deployment stages for merges to protected branches.",
+      },
+    ],
+    relatedIntegrations: [
+      { label: "Jenkins", href: "/integrations/jenkins" },
+      { label: "GitHub Actions", href: "/integrations/github-actions" },
+      { label: "SonarQube", href: "/integrations/sonarqube" },
+    ],
+    faq: [
+      {
+        q: "Does GitLab CI support the same environment promotion model as Azure DevOps?",
+        a: "Yes — GitLab's protected environments and approval rules provide equivalent governance to Azure DevOps's environment protection, though the configuration syntax and UI differ. The underlying pipeline concepts (stages, gates, approvals) translate directly.",
+      },
+    ],
+  },
+
+  "testrail": {
+    metaTitle: "Teamcenter TestRail Integration | Tattva PLM",
+    metaDescription:
+      "Connect TestRail to Teamcenter test automation for centralized test case management, execution tracking, and traceability across PLM test suites.",
+    h1: "Teamcenter + TestRail Integration",
+    tagline: "Centralized test case management for Teamcenter testing programs.",
+    intro:
+      "As a TC testing program grows beyond a handful of Playwright scripts into hundreds of test cases across UI, API, and integration layers, TestRail provides the test case management layer — organizing test cases by module, tracking execution history across releases, and giving non-technical stakeholders visibility into test coverage and pass rates without needing to read test code.",
+    whatWeIntegrate: [
+      "Automated test result publishing from Playwright/CI runs into TestRail via API",
+      "Test case organization mirroring TC module structure (Structure Manager, Change Manager, AWC)",
+      "Requirements traceability linking TestRail test cases to PLM functional requirements",
+      "Release-based test run tracking for go-live and upgrade UAT sign-off",
+      "Defect linking between TestRail failures and Jira/Azure Boards tickets",
+    ],
+    integrationApproach:
+      "We integrate TestRail via its REST API, with our CI pipeline automatically creating a test run in TestRail at the start of each pipeline execution and publishing individual test results as the Playwright/API suite completes — giving stakeholders a TestRail dashboard view of automated test results without manual data entry duplicating what the automation already produced.",
+    commonIssues: [
+      {
+        title: "Manual test case duplication",
+        body: "Teams sometimes maintain test cases independently in TestRail and in automation code, causing drift. We treat automated test code as the source of truth and sync case descriptions to TestRail, not the reverse.",
+      },
+      {
+        title: "API rate limits on large suites",
+        body: "Publishing hundreds of individual test results via API can hit TestRail's rate limits. Batch result submission resolves this for large suites.",
+      },
+    ],
+    relatedIntegrations: [
+      { label: "Selenium", href: "/integrations/selenium" },
+      { label: "Jira / Xray", href: "/integrations/jira-xray" },
+      { label: "Postman", href: "/integrations/postman" },
+    ],
+    faq: [
+      {
+        q: "Is TestRail necessary if we already have a Playwright test suite?",
+        a: "It depends on your reporting needs. Playwright's own HTML reports are sufficient for engineering teams, but TestRail adds value when non-technical stakeholders (program managers, quality, auditors) need dashboard-level visibility into coverage and pass rates across releases.",
+      },
+    ],
+  },
+
+  "selenium": {
+    metaTitle: "Teamcenter Selenium Testing Integration | Tattva PLM",
+    metaDescription:
+      "Selenium-based test automation for Teamcenter Active Workspace — when to use Selenium vs Playwright, and migration paths between the two frameworks.",
+    h1: "Teamcenter + Selenium Integration",
+    tagline: "Selenium-based browser automation for legacy AWC test suites.",
+    intro:
+      "Many organizations have existing Selenium-based test suites for Active Workspace built before Playwright matured into the preferred modern choice. We support both — maintaining and extending existing Selenium suites where rewriting isn't justified, and architecting new automation in Playwright where we're building from scratch — based on where the most value lies for each client's specific situation.",
+    whatWeIntegrate: [
+      "Selenium WebDriver test suites for AWC functional and regression testing",
+      "Selenium Grid configuration for parallel cross-browser execution",
+      "CI pipeline integration running Selenium suites alongside or instead of Playwright",
+      "Incremental migration tooling for moving high-value Selenium tests to Playwright",
+    ],
+    integrationApproach:
+      "For existing Selenium suites, we focus on stabilizing flaky tests (often caused by insufficient explicit waits against AWC's async rendering) and improving CI integration rather than wholesale rewrites unless the suite has become unmaintainable. Where a rewrite is justified, we migrate incrementally — prioritizing the highest-value test cases first rather than attempting a big-bang conversion.",
+    commonIssues: [
+      {
+        title: "Flaky tests from implicit waits",
+        body: "Selenium's implicit wait model handles AWC's asynchronous rendering less gracefully than Playwright's auto-waiting, producing intermittent failures. Explicit wait conditions tied to specific DOM states reduce this significantly.",
+      },
+      {
+        title: "Selenium Grid maintenance overhead",
+        body: "Self-managed Selenium Grid infrastructure for cross-browser execution requires ongoing maintenance that cloud-based grid providers or Playwright's built-in multi-browser support can eliminate.",
+      },
+    ],
+    relatedIntegrations: [
+      { label: "TestRail", href: "/integrations/testrail" },
+      { label: "Postman", href: "/integrations/postman" },
+    ],
+    faq: [
+      {
+        q: "Should we migrate our existing Selenium AWC tests to Playwright?",
+        a: "Only if the Selenium suite is causing real pain — high flakiness, slow execution, or maintenance burden. A well-maintained Selenium suite doesn't need to be rewritten just because Playwright is newer; we evaluate this case by case.",
+      },
+    ],
+  },
+
+  "sonarqube": {
+    metaTitle: "Teamcenter SonarQube Integration | Tattva PLM",
+    metaDescription:
+      "Static code analysis for Teamcenter ITK/SOA custom code using SonarQube. Code quality gates integrated into the TC CI/CD pipeline.",
+    h1: "Teamcenter + SonarQube Integration",
+    tagline: "Code quality gates for custom Teamcenter extensions and integration code.",
+    intro:
+      "Custom TC code — ITK extensions, SOA service extensions, and integration middleware — accumulates technical debt like any codebase if it isn't subject to ongoing code quality review. SonarQube integrated into the CI pipeline provides automated static analysis, catching code smells, security vulnerabilities, and maintainability issues before they're merged, rather than relying solely on manual code review.",
+    whatWeIntegrate: [
+      "SonarQube scanning of custom ITK (C++) and SOA extension (Java) code in the CI pipeline",
+      "Quality gate enforcement blocking merge when code quality thresholds aren't met",
+      "Security vulnerability scanning for custom integration middleware code",
+      "Technical debt tracking and trend reporting across the custom code codebase",
+    ],
+    integrationApproach:
+      "We add a SonarQube scanning stage to the CI pipeline that runs on every pull request touching custom TC code, with quality gate results posted back to the pull request as a status check — failing the gate (and blocking merge) when critical issues or coverage regressions are detected, configured to match the organization's established code quality standards rather than generic defaults.",
+    commonIssues: [
+      {
+        title: "False positives on generated BMIDE code",
+        body: "Auto-generated code from BMIDE customization can trigger SonarQube findings that aren't actionable. We exclude generated code paths from scanning to keep the signal focused on hand-written custom code.",
+      },
+      {
+        title: "Quality gate too strict for legacy code",
+        body: "Applying a strict quality gate retroactively to a large existing legacy codebase produces an unmanageable backlog of findings. We typically gate only new/changed code initially, expanding scope gradually.",
+      },
+    ],
+    relatedIntegrations: [
+      { label: "Jenkins", href: "/integrations/jenkins" },
+      { label: "GitLab CI", href: "/integrations/gitlab-ci" },
+    ],
+    faq: [
+      {
+        q: "Does SonarQube work with ITK's C++ codebase?",
+        a: "Yes, SonarQube supports C++ analysis through its C/C++ plugin, alongside Java analysis for SOA service extensions — both can be scanned within the same SonarQube project and CI pipeline.",
+      },
+    ],
+  },
+
+  "azure-boards": {
+    metaTitle: "Teamcenter Azure Boards Integration | Tattva PLM",
+    metaDescription:
+      "Link Teamcenter change records and defects to Azure Boards work items. Traceability between PLM change management and DevOps work tracking.",
+    h1: "Teamcenter + Azure Boards Integration",
+    tagline: "Connecting PLM change management to DevOps work item tracking.",
+    intro:
+      "Azure Boards tracks the engineering work behind TC configuration changes — a BMIDE change, a new integration, a bug fix — as work items linked to the Git commits and pull requests implementing them. Integrating this with TC's own change management (ECR/ECO) gives full traceability from a business change request through to the specific configuration commit and deployment that delivered it.",
+    whatWeIntegrate: [
+      "Work item linking between Azure Boards tickets and BMIDE/configuration Git commits",
+      "Automated work item status transitions tied to pipeline deployment stages",
+      "Cross-reference between TC ECR/ECO numbers and Azure Boards work items for full traceability",
+      "Sprint and backlog reporting for TC configuration and DevOps enhancement work",
+    ],
+    integrationApproach:
+      "We configure Azure Boards work item linking through commit message conventions (referencing work item IDs) and pipeline-triggered status updates — a work item automatically transitions to 'Deployed to Test' when the linked commit's pipeline run reaches that stage, removing manual status bookkeeping and keeping the board's state accurate without extra developer effort.",
+    commonIssues: [
+      {
+        title: "Disconnected change tracking systems",
+        body: "Without explicit linking, TC ECOs and Azure Boards work items are tracked independently with no traceability between the business change and the technical implementation. Commit message conventions and work item linking close this gap.",
+      },
+    ],
+    relatedIntegrations: [
+      { label: "Jira", href: "/integrations/jira" },
+      { label: "GitHub Actions", href: "/integrations/github-actions" },
+    ],
+    faq: [
+      {
+        q: "Can Azure Boards replace Teamcenter's own Change Manager?",
+        a: "No — TC Change Manager governs the engineering change process (ECR/ECO approval, impact analysis, item revision). Azure Boards tracks the DevOps/engineering work to implement system changes. They serve different purposes and should be linked, not merged.",
+      },
+    ],
+  },
+
+  "circleci": {
+    metaTitle: "Teamcenter CircleCI Integration | Tattva PLM",
+    metaDescription:
+      "Automate Teamcenter test execution and BMIDE deployment validation with CircleCI. Cloud-native CI/CD patterns for PLM configuration delivery.",
+    h1: "Teamcenter + CircleCI Integration",
+    tagline: "Cloud-native CI/CD for Teamcenter test automation and deployment validation.",
+    intro:
+      "CircleCI is a common choice for organizations with a cloud-first DevOps strategy already using it for other engineering tooling. Extending CircleCI to Teamcenter test automation and deployment validation keeps the TC delivery pipeline consistent with the rest of the engineering organization's CI/CD platform, rather than introducing a TC-specific pipeline tool.",
+    whatWeIntegrate: [
+      "CircleCI config.yml workflows for Playwright test execution against TC environments",
+      "Self-hosted CircleCI runners for jobs requiring network access to on-premise TC servers",
+      "Parallel test execution splitting large Playwright suites across multiple CircleCI executors",
+      "Approval jobs gating production-targeted deployment workflows",
+    ],
+    integrationApproach:
+      "We implement TC test and deployment workflows in CircleCI using self-hosted runners (resource classes) for any job requiring direct network access to TC environments, with CircleCI's native test splitting feature dividing large Playwright suites across parallel executors to keep pipeline duration manageable as the test suite grows.",
+    commonIssues: [
+      {
+        title: "Hosted executor network limitations",
+        body: "CircleCI's standard cloud executors can't reach on-premise TC servers behind a firewall, similar to GitHub-hosted runners. Self-hosted runners resolve this for on-premise environments.",
+      },
+    ],
+    relatedIntegrations: [
+      { label: "Jenkins", href: "/integrations/jenkins" },
+      { label: "GitHub Actions", href: "/integrations/github-actions" },
+    ],
+    faq: [
+      {
+        q: "Is CircleCI a good fit for Teamcenter CI/CD if we're starting from scratch?",
+        a: "If you have no existing CI/CD platform investment, we typically recommend Azure DevOps for organizations already on Microsoft/Azure, but CircleCI is a solid choice if your broader engineering org already standardizes on it.",
+      },
+    ],
+  },
+
+  "postman": {
+    metaTitle: "Teamcenter Postman API Testing Integration | Tattva PLM",
+    metaDescription:
+      "Use Postman for Teamcenter SOA and REST API testing — collection design, environment management, and exporting tests to automated CI pipelines.",
+    h1: "Teamcenter + Postman Integration",
+    tagline: "API exploration and test design for Teamcenter's SOA services.",
+    intro:
+      "Postman serves as the primary tool for exploring and documenting Teamcenter's SOA and REST APIs during test design — engineers build and validate API requests interactively, then convert validated request patterns into automated test code for CI execution. Postman collections also serve as living API documentation for integration developers working against TC's services.",
+    whatWeIntegrate: [
+      "Postman collections covering core TC SOA services (create, query, modify operations)",
+      "Environment variable management for switching between dev/test/staging/production TC instances",
+      "Authentication flow handling for TC session token acquisition and renewal",
+      "Collection export and conversion to automated test code for CI pipeline execution",
+    ],
+    integrationApproach:
+      "We build organized Postman collections structured by TC module (Structure Manager, Change Manager, Classification) with environment variables for each target TC instance and pre-request scripts handling session authentication automatically. For CI execution, validated request logic from Postman is ported to TypeScript/Playwright API tests or run directly via Newman (Postman's CLI runner) within the pipeline.",
+    commonIssues: [
+      {
+        title: "Session token expiry mid-collection-run",
+        body: "Long-running collection runs can hit session token expiry partway through. Pre-request scripts that check token validity and re-authenticate automatically prevent mid-run failures.",
+      },
+    ],
+    relatedIntegrations: [
+      { label: "TestRail", href: "/integrations/testrail" },
+      { label: "Jira / Xray", href: "/integrations/jira-xray" },
+    ],
+    faq: [
+      {
+        q: "Can Postman collections run automatically in our CI pipeline?",
+        a: "Yes, via Newman, Postman's command-line collection runner, which executes a Postman collection headlessly and reports pass/fail results — this is a common bridge between manual Postman exploration and automated CI execution before fully porting tests to code.",
+      },
+    ],
+  },
+
+  "jira-xray": {
+    metaTitle: "Teamcenter Jira Xray Test Management Integration | Tattva PLM",
+    metaDescription:
+      "Integrate Jira Xray with Teamcenter test automation for requirements-to-test traceability, test execution tracking, and release sign-off reporting.",
+    h1: "Teamcenter + Jira Xray Integration",
+    tagline: "Requirements-to-test traceability for Teamcenter test programs in Jira.",
+    intro:
+      "Organizations already running Jira for engineering and PLM-adjacent work tracking often extend it to test management via the Xray plugin, rather than adopting a separate test management tool. Xray adds test case, test plan, and test execution objects natively within Jira, linking test results directly to the requirements and defects already tracked there.",
+    whatWeIntegrate: [
+      "Automated test result import from Playwright/CI runs into Xray test executions via API",
+      "Requirements traceability linking Xray test cases to Jira-tracked PLM requirements",
+      "Test plan organization aligned to TC release and UAT cycles",
+      "Defect auto-creation in Jira from failed automated test runs",
+    ],
+    integrationApproach:
+      "We integrate via Xray's REST API, with the CI pipeline automatically creating a test execution in Xray for each pipeline run and importing individual Playwright/API test results — preserving the traceability link from requirement to test case to execution result that Xray is specifically designed to maintain, without manual re-entry of results already produced by automation.",
+    commonIssues: [
+      {
+        title: "Test case duplication between code and Xray",
+        body: "Similar to TestRail, maintaining test case descriptions independently in both Xray and automation code causes drift. We treat automated test specs as the source of truth, syncing descriptions to Xray.",
+      },
+    ],
+    relatedIntegrations: [
+      { label: "Jira", href: "/integrations/jira" },
+      { label: "TestRail", href: "/integrations/testrail" },
+    ],
+    faq: [
+      {
+        q: "Should we use Xray or TestRail for Teamcenter test management?",
+        a: "If your organization already uses Jira for work tracking, Xray's native integration avoids introducing a separate tool. If you don't use Jira, or want a dedicated test management platform independent of your issue tracker, TestRail is the better fit.",
+      },
+    ],
+  },
+
   "altium-designer": {
     metaTitle: "Teamcenter Altium Designer Integration | Tattva PLM",
     metaDescription:

@@ -52,6 +52,26 @@ const integrationGroups = [
       { slug: "aveva-mes", title: "AVEVA MES", desc: "TC engineering definitions transferred to AVEVA MES for industrial manufacturing." },
     ],
   },
+  {
+    category: "DevOps & CI/CD",
+    items: [
+      { slug: "jenkins", title: "Jenkins", desc: "Jenkinsfile pipelines for BMIDE deployment and test automation." },
+      { slug: "github-actions", title: "GitHub Actions", desc: "GitHub-native CI/CD workflows for TC configuration delivery." },
+      { slug: "gitlab-ci", title: "GitLab CI", desc: "Multi-stage .gitlab-ci.yml pipelines for BMIDE build, deploy, and test." },
+      { slug: "circleci", title: "CircleCI", desc: "Cloud-native CI/CD for TC test automation and deployment validation." },
+      { slug: "sonarqube", title: "SonarQube", desc: "Static code analysis for custom ITK/SOA extension code." },
+      { slug: "azure-boards", title: "Azure Boards", desc: "Linking PLM change records to DevOps work item tracking." },
+    ],
+  },
+  {
+    category: "Test Management",
+    items: [
+      { slug: "testrail", title: "TestRail", desc: "Centralized test case management and execution tracking." },
+      { slug: "selenium", title: "Selenium", desc: "Browser automation for legacy and hybrid AWC test suites." },
+      { slug: "postman", title: "Postman", desc: "API exploration and test design for TC SOA services." },
+      { slug: "jira-xray", title: "Jira Xray", desc: "Requirements-to-test traceability inside Jira." },
+    ],
+  },
 ];
 
 export default function IntegrationsPage() {

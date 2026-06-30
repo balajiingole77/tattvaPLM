@@ -60,6 +60,16 @@ const compareSlugs = [
   "teamcenter-vs-dassault-3dx",
   "teamcenter-vs-aras-vs-windchill",
   "teamcenter-vs-propel",
+  "playwright-vs-selenium-teamcenter",
+  "manual-vs-automated-testing-plm",
+  "azure-devops-vs-jenkins-teamcenter",
+  "custom-migration-tool-vs-vendor-tool",
+  "in-house-vs-outsourced-plm-testing",
+  "yaml-vs-classic-pipelines-azure-devops",
+  "git-vs-perforce-bmide",
+  "devops-vs-traditional-it-plm",
+  "etl-vs-custom-script-migration",
+  "teamcenter-migration-tool-vs-manual-migration",
 ];
 
 const moduleSlugs = [
@@ -101,6 +111,16 @@ const integrationSlugs = [
   "ifs-applications",
   "delmia-opcenter",
   "aveva-mes",
+  "jenkins",
+  "github-actions",
+  "gitlab-ci",
+  "testrail",
+  "selenium",
+  "sonarqube",
+  "azure-boards",
+  "circleci",
+  "postman",
+  "jira-xray",
 ];
 
 const topicSlugs = [
@@ -122,6 +142,21 @@ const topicSlugs = [
   "what-is-plm",
   "what-is-teamcenter",
   "plm-implementation-checklist",
+  "teamcenter-data-migration-cost",
+  "teamcenter-migration-timeline",
+  "data-migration-risk-assessment",
+  "plm-test-automation-roi",
+  "azure-devops-for-plm-roi",
+  "teamcenter-devops-adoption",
+  "choosing-migration-tool-vendor",
+  "legacy-pdm-data-cleanup",
+  "bom-data-validation-migration",
+  "migration-cutover-strategy",
+  "test-coverage-teamcenter",
+  "shift-left-testing-plm",
+  "ci-cd-maturity-plm",
+  "platform-utility-scripts-teamcenter",
+  "work-order-integration-patterns",
 ];
 
 const locationSlugs = [
@@ -137,6 +172,57 @@ const locationSlugs = [
   "united-states",
 ];
 
+const migrateFromSlugs = [
+  "windchill-to-teamcenter",
+  "agile-to-teamcenter",
+  "enovia-to-teamcenter",
+  "aras-to-teamcenter",
+  "sharepoint-to-teamcenter",
+  "file-vault-to-teamcenter",
+  "excel-boms-to-teamcenter",
+  "solidworks-pdm-to-teamcenter",
+  "propel-to-teamcenter",
+  "arena-to-teamcenter",
+  "sap-plm-to-teamcenter",
+  "oracle-agile-to-teamcenter",
+];
+
+const testingSlugs = [
+  "playwright-test-cases-active-workspace",
+  "regression-testing-teamcenter",
+  "performance-testing-teamcenter",
+  "uat-checklist-teamcenter",
+  "test-automation-framework-teamcenter",
+  "functional-testing-bmide",
+  "integration-testing-teamcenter-sap",
+  "smoke-testing-teamcenter-upgrade",
+  "load-testing-active-workspace",
+  "test-data-management-teamcenter",
+  "ci-cd-test-gates-teamcenter",
+  "cross-browser-testing-active-workspace",
+  "api-testing-teamcenter-soa",
+  "security-testing-teamcenter",
+  "accessibility-testing-active-workspace",
+];
+
+const devopsSlugs = [
+  "azure-devops-yaml-pipeline-teamcenter",
+  "bmide-ci-cd-pipeline",
+  "git-version-control-teamcenter-config",
+  "environment-promotion-teamcenter",
+  "automated-deployment-bmide",
+  "infrastructure-as-code-teamcenter",
+  "devops-maturity-model-teamcenter",
+  "release-management-teamcenter",
+  "branching-strategy-bmide",
+  "automated-rollback-teamcenter",
+  "devsecops-teamcenter",
+  "monitoring-observability-teamcenter",
+  "blue-green-deployment-teamcenter",
+  "devops-team-structure-plm",
+  "github-actions-vs-azure-devops-teamcenter",
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const today = new Date().toISOString().split("T")[0];
 
@@ -145,6 +231,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/services`, lastModified: today, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/contact`, lastModified: today, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/about`, lastModified: today, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/migrate-from`, lastModified: today, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${SITE_URL}/testing`, lastModified: today, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${SITE_URL}/devops`, lastModified: today, changeFrequency: "monthly", priority: 0.75 },
   ];
 
   const solutionPages: MetadataRoute.Sitemap = solutionSlugs.map((slug) => ({
@@ -196,6 +285,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.65,
   }));
 
+  const migrateFromPages: MetadataRoute.Sitemap = migrateFromSlugs.map((slug) => ({
+    url: `${SITE_URL}/migrate-from/${slug}`,
+    lastModified: today,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  const testingPages: MetadataRoute.Sitemap = testingSlugs.map((slug) => ({
+    url: `${SITE_URL}/testing/${slug}`,
+    lastModified: today,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  const devopsPages: MetadataRoute.Sitemap = devopsSlugs.map((slug) => ({
+    url: `${SITE_URL}/devops/${slug}`,
+    lastModified: today,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
   return [
     ...corePages,
     ...solutionPages,
@@ -205,5 +315,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...integrationPages,
     ...topicPages,
     ...locationPages,
+    ...migrateFromPages,
+    ...testingPages,
+    ...devopsPages,
   ];
 }
